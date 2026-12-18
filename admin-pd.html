@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAPOR BUNDA – Data Admin Perangkat Daerah</title>
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (m === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @theme {
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Inter', sans-serif;
+      --color-brand-dark: #8b1e24;
+      --color-brand-active: #9d2228;
+      --color-brand-light: #a62e2e;
+      --color-brand-accent: #FACC15;
+    }
+  </style>
+</head>
+
+<body class="group/body bg-[#fbf6f5] font-sans text-[#2b1f1e] antialiased selection:bg-brand-active selection:text-white dark:bg-[#150f0e] dark:text-[#f3e8e6]">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" aria-label="Menu utama"
+    class="fixed inset-y-0 left-0 z-40 flex w-[264px] -translate-x-full flex-col bg-brand-dark px-4 py-5 text-red-50 transition-all duration-200 ease-out lg:translate-x-0 lg:group-[.collapsed]/body:w-[76px] lg:group-[.collapsed]/body:px-3">
+
+    <a href="dashboard.html"
+      class="font-display flex items-center gap-3 px-2 pt-1 pb-6 text-white no-underline lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:px-0">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-white text-xl text-brand-dark shadow-sm">
+        <i class="bi bi-grid-1x2"></i>
+      </span>
+      <span class="min-w-0 lg:group-[.collapsed]/body:hidden">
+        <span class="block truncate text-xl font-bold leading-tight tracking-tight">LAPOR BUNDA</span>
+        <span class="block truncate font-sans text-xs font-normal text-red-200">superadmin panel</span>
+      </span>
+    </a>
+
+    <div
+      class="px-3 pt-2 pb-1.5 text-[0.75rem] font-medium uppercase tracking-wider text-red-200/80 lg:group-[.collapsed]/body:mx-2 lg:group-[.collapsed]/body:my-3 lg:group-[.collapsed]/body:h-px lg:group-[.collapsed]/body:bg-brand-light lg:group-[.collapsed]/body:p-0 lg:group-[.collapsed]/body:text-[0px]">
+      Navigasi
+    </div>
+
+    <nav class="flex flex-col gap-1">
+      <a href="dashboard.html" data-label="Dashboard"
+        class="relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors text-red-100 hover:bg-brand-light hover:text-white lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-grid-1x2 text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Dashboard</span>
+      </a>
+
+      <a href="admin-pd.html" data-label="Kelola Admin PD"
+        class="relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors bg-brand-active font-semibold text-white shadow-[inset_3px_0_0_var(--color-brand-accent)] lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-people text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Kelola Admin PD</span>
+      </a>
+    </nav>
+
+    <a href="#" data-label="Keluar"
+      class="relative mt-auto flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm text-red-100 transition-colors hover:bg-brand-light hover:text-white lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+      <i class="bi bi-box-arrow-right text-base"></i>
+      <span class="truncate lg:group-[.collapsed]/body:hidden">Keluar</span>
+    </a>
+  </aside>
+
+  <!-- Mobile Backdrop -->
+  <div id="overlay" class="fixed inset-0 z-30 hidden bg-black/50 lg:hidden"></div>
+
+  <!-- Main Wrapper -->
+  <div class="transition-[margin] duration-200 ease-out lg:ml-[264px] lg:group-[.collapsed]/body:ml-[76px]">
+
+    <!-- Topbar -->
+    <header
+      class="sticky top-0 z-20 flex items-center gap-3 border-b border-[#f0e1de] bg-[#fbf6f5]/90 px-3 py-2.5 backdrop-blur-md lg:px-6 dark:border-[#3a2826] dark:bg-[#150f0e]/90">
+      <button id="toggle" type="button" aria-label="Buka menu"
+        class="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active lg:hidden dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+        <i class="bi bi-list text-xl"></i>
+      </button>
+
+      <button id="collapse" type="button" aria-label="Ciutkan menu samping" aria-expanded="true"
+        class="hidden h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active lg:grid dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+        <i class="bi bi-chevron-bar-left" id="collapse-icon"></i>
+      </button>
+
+      <h2 class="mb-0 font-display text-base font-semibold">Kelola Admin PD</h2>
+
+      <div class="ml-auto flex items-center gap-3">
+        <button id="theme" type="button" aria-label="Ganti tema terang/gelap"
+          class="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+          <i class="bi bi-moon-stars" id="theme-icon"></i>
+        </button>
+
+        <div class="relative" id="user-menu-wrapper">
+          <button type="button" id="user-menu-btn" aria-expanded="false" aria-haspopup="true"
+            class="flex items-center gap-2.5 text-left text-inherit focus:outline-none">
+            <span class="hidden text-right leading-tight sm:block">
+              <span class="block text-sm font-semibold">Andaru Krido Utomo, A.Md</span>
+              <span class="block text-xs text-[#7a6360] dark:text-[#b09896]">NIP 198605242020121004</span>
+            </span>
+            <span class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-brand-dark text-sm font-semibold text-white">
+              AK
+            </span>
+          </button>
+
+          <ul id="user-dropdown" role="menu"
+            class="absolute right-0 mt-2 hidden w-48 origin-top-right rounded-xl border border-[#f0e1de] bg-white py-1.5 shadow-lg dark:border-[#3a2826] dark:bg-[#211716]">
+            <li>
+              <a href="#" role="menuitem"
+                class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-person-gear mr-2.5"></i>Kelola akun
+              </a>
+            </li>
+            <li>
+              <a href="#" role="menuitem"
+                class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-box-arrow-right mr-2.5"></i>Keluar
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main class="p-4 lg:p-6">
+      <div class="mb-5">
+        <h1 class="mb-0 font-display text-2xl font-bold">Data Admin Perangkat Daerah</h1>
+      </div>
+
+      <section class="overflow-hidden rounded-2xl border border-[#f0e1de] bg-white dark:border-[#3a2826] dark:bg-[#211716]">
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0e1de] p-4 dark:border-[#3a2826]">
+          <div class="relative w-full sm:w-72">
+            <i class="bi bi-search pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#7a6360] dark:text-[#b09896]"></i>
+            <input id="search-input" type="search" placeholder="Cari perangkat daerah..." aria-label="Cari perangkat daerah"
+              class="w-full rounded-xl border border-[#f0e1de] bg-white py-2 pr-3.5 pl-9 text-sm text-[#2b1f1e] placeholder:text-[#7a6360]/70 focus:border-brand-active focus:ring-2 focus:ring-brand-active/20 focus:outline-none dark:border-[#3a2826] dark:bg-[#1b1211] dark:text-[#f3e8e6] dark:placeholder:text-[#b09896]/70 dark:focus:border-brand-accent dark:focus:ring-brand-accent/20">
+          </div>
+          <div id="table-count" class="text-xs text-[#7a6360] dark:text-[#b09896]"></div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#f0e1de] bg-[#fbf0ee] text-xs font-semibold text-[#7a6360] dark:border-[#3a2826] dark:bg-[#2a1d1b] dark:text-[#b09896]">
+                <th class="w-16 py-3 pr-3 pl-4">No</th>
+                <th class="px-3 py-3">Perangkat Daerah</th>
+                <th class="w-40 px-3 py-3">Ada admin</th>
+                <th class="w-20 py-3 pr-4 pl-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="table-body" class="divide-y divide-[#f0e1de] dark:divide-[#3a2826]"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Row Action Dropdown -->
+  <div id="rowMenu" role="menu"
+    class="fixed z-40 hidden w-44 rounded-xl border border-[#f0e1de] bg-white py-1.5 shadow-lg dark:border-[#3a2826] dark:bg-[#211716]">
+    <a id="rm-lihat" href="#" role="menuitem"
+      class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+      <i class="bi bi-eye mr-2.5"></i>Lihat
+    </a>
+    <button id="rm-tambah" type="button" role="menuitem"
+      class="flex w-full items-center px-4 py-2 text-left text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+      <i class="bi bi-person-plus mr-2.5"></i>Tambah Admin
+    </button>
+  </div>
+
+  <!-- Tambah Admin Dialog -->
+  <div id="addAdminModal" role="dialog" aria-modal="true" aria-labelledby="addAdminTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-2xl border border-[#f0e1de] bg-white p-6 text-[#2b1f1e] shadow-2xl dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6]">
+      <div class="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 id="addAdminTitle" class="font-display text-lg font-bold">Tambah Admin</h2>
+          <p id="addAdminPdName" class="mt-0.5 text-sm text-[#7a6360] dark:text-[#b09896]"></p>
+        </div>
+        <button type="button" data-close aria-label="Tutup"
+          class="grid h-8 w-8 place-items-center rounded-lg text-[#7a6360] hover:bg-[#fbf0ee] hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:bg-[#2a1d1b] dark:hover:text-white">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Searchable Select -->
+      <div id="pegawaiSelectWrapper" class="relative mb-4">
+        <label for="pegawaiSearch" class="mb-1.5 block text-xs font-medium text-[#7a6360] dark:text-[#b09896]">
+          Pilih Pegawai
+        </label>
+        <div class="relative">
+          <i class="bi bi-search pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#7a6360] dark:text-[#b09896]"></i>
+          <input id="pegawaiSearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="pegawaiListbox" placeholder="Cari nama, nip atau jabatan" autocomplete="off"
+            class="w-full rounded-xl border border-[#f0e1de] bg-white py-2.5 pr-16 pl-10 text-sm text-[#2b1f1e] placeholder:text-[#7a6360]/70 focus:border-brand-active focus:ring-2 focus:ring-brand-active/20 focus:outline-none dark:border-[#3a2826] dark:bg-[#1b1211] dark:text-[#f3e8e6] dark:placeholder:text-[#b09896]/70 dark:focus:border-brand-accent dark:focus:ring-brand-accent/20">
+          <div class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-0.5">
+            <button id="pegawaiClear" type="button" aria-label="Hapus pilihan"
+              class="hidden h-7 w-7 place-items-center rounded-lg text-[#7a6360] hover:bg-[#fbf0ee] hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:bg-[#2a1d1b] dark:hover:text-white">
+              <i class="bi bi-x text-base"></i>
+            </button>
+            <button id="pegawaiToggle" type="button" aria-label="Buka daftar pegawai" tabindex="-1"
+              class="grid h-7 w-7 place-items-center rounded-lg text-[#7a6360] hover:bg-[#fbf0ee] hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:bg-[#2a1d1b] dark:hover:text-white">
+              <i class="bi bi-chevron-down text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropdown Options -->
+        <ul id="pegawaiListbox" role="listbox"
+          class="absolute right-0 left-0 z-20 mt-1.5 hidden max-h-56 overflow-y-auto rounded-xl border border-[#f0e1de] bg-white p-1.5 shadow-lg dark:border-[#3a2826] dark:bg-[#211716]">
+        </ul>
+      </div>
+
+      <!-- Selected User Detail (shown only after selecting from list) -->
+      <div id="pegawaiResult" class="mb-5 hidden rounded-xl border border-[#f0e1de] bg-[#fbf6f5] p-4 dark:border-[#3a2826] dark:bg-[#1b1211]">
+        <dl class="grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Nama</dt>
+            <dd id="res-nama" class="mt-0.5 font-semibold"></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium text-[#7a6360] dark:text-[#b09896]">NIP</dt>
+            <dd id="res-nip" class="mt-0.5 font-medium"></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Unit kerja</dt>
+            <dd id="res-unit" class="mt-0.5 font-medium"></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Jabatan</dt>
+            <dd id="res-jabatan" class="mt-0.5 font-medium"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="flex justify-end gap-2.5">
+        <button type="button" data-close
+          class="inline-flex items-center rounded-xl border border-[#f0e1de] px-4 py-2 text-sm font-medium transition-colors hover:bg-[#fbf0ee] dark:border-[#3a2826] dark:hover:bg-[#2a1d1b]">
+          Batal
+        </button>
+        <button type="button" id="btnJadikanAdmin"
+          class="hidden items-center rounded-xl bg-brand-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-light">
+          Jadikan Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toasts" class="fixed right-4 bottom-4 z-50 flex flex-col gap-2"></div>
+
+  <script>
+    const DEFAULT_PDS = [
+      {
+        id: 1,
+        nama: 'Dinas Perhubungan',
+        admins: [
+          { id: 101, nama: 'Budi Santoso, S.Sos', nip: '198503122010011008', unitKerja: 'Dinas Perhubungan', jabatan: 'Pranata Komputer Ahli Muda' }
+        ]
+      },
+      {
+        id: 2,
+        nama: 'Dinas Komunikasi, Informatika dan Statistik',
+        admins: [
+          { id: 102, nama: 'Andaru Krido Utomo, A.Md', nip: '198605242020121004', unitKerja: 'Dinas Komunikasi, Informatika dan Statistik', jabatan: 'Pranata Komputer Terampil' },
+          { id: 103, nama: 'Siti Aminah, S.Kom', nip: '199108152019032012', unitKerja: 'Dinas Komunikasi, Informatika dan Statistik', jabatan: 'Analis Sistem Informasi' }
+        ]
+      },
+      { id: 3, nama: 'Dinas Kesehatan', admins: [] },
+      { id: 4, nama: 'Dinas Pendidikan', admins: [] },
+      { id: 5, nama: 'Dinas Sosial Pemberdayaan Perempuan dan Perlindungan Anak', admins: [] },
+      { id: 6, nama: 'Inspektorat', admins: [] },
+      { id: 7, nama: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia', admins: [] }
+    ];
+
+    const PEGAWAI_POOL = [
+      { id: 201, nama: 'Rina Kusuma, S.Kom', nip: '199004122018032001', unitKerja: 'Dinas Perhubungan', jabatan: 'Analis Data dan Informasi' },
+      { id: 202, nama: 'Hendra Wijaya, A.Md', nip: '198811032015021004', unitKerja: 'Dinas Kesehatan', jabatan: 'Pengolah Data' },
+      { id: 203, nama: 'Dewi Lestari, S.Pd', nip: '198706202011012010', unitKerja: 'Dinas Pendidikan', jabatan: 'Analis Kurikulum' },
+      { id: 204, nama: 'Agus Pratama, S.E', nip: '198402142009031002', unitKerja: 'Inspektorat', jabatan: 'Auditor Ahli Muda' },
+      { id: 205, nama: 'Yuni Kartika, S.Psi', nip: '199305192020122015', unitKerja: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia', jabatan: 'Analis SDM Aparatur' },
+      { id: 206, nama: 'Fajar Nugroho, S.Sos', nip: '199201082019031007', unitKerja: 'Dinas Sosial Pemberdayaan Perempuan dan Perlindungan Anak', jabatan: 'Penyuluh Sosial' }
+    ];
+
+    const loadPds = () => {
+      try {
+        const raw = localStorage.getItem('lb_pds');
+        if (raw) return JSON.parse(raw);
+      } catch (e) { }
+      try { localStorage.setItem('lb_pds', JSON.stringify(DEFAULT_PDS)); } catch (e) { }
+      return DEFAULT_PDS;
+    };
+
+    const savePds = (data) => {
+      try { localStorage.setItem('lb_pds', JSON.stringify(data)); } catch (e) { }
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.setAttribute('role', 'alert');
+      el.className = 'flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ' + (type === 'error' ? 'bg-red-600' : 'bg-emerald-600');
+      el.innerHTML = '<span></span><button type="button" aria-label="Tutup" class="opacity-80 hover:opacity-100"><i class="bi bi-x-lg"></i></button>';
+      el.firstElementChild.textContent = msg;
+      el.lastElementChild.addEventListener('click', () => el.remove());
+      document.getElementById('toasts').appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    };
+
+    let pds = loadPds();
+    const tbody = document.getElementById('table-body');
+    const searchInput = document.getElementById('search-input');
+    const tableCount = document.getElementById('table-count');
+
+    const renderTable = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = pds.filter((pd) => pd.nama.toLowerCase().includes(q));
+      tableCount.textContent = `${filtered.length} perangkat daerah`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-8 text-center text-sm text-[#7a6360] dark:text-[#b09896]">Tidak ada perangkat daerah yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((pd, i) => {
+        const count = pd.admins ? pd.admins.length : 0;
+        const badge = count > 0
+          ? `<span class="inline-flex items-center rounded-full bg-brand-accent px-2.5 py-1 text-xs font-semibold text-[#2b1f1e]">Ada (${count})</span>`
+          : `<span class="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-[#7a6360] dark:bg-[#2a1d1b] dark:text-[#b09896]">Tidak ada</span>`;
+
+        return `
+          <tr class="transition-colors hover:bg-[#fbf0ee]/60 dark:hover:bg-[#2a1d1b]/50">
+            <td class="py-3.5 pr-3 pl-4 text-[#7a6360] dark:text-[#b09896]">${i + 1}</td>
+            <td class="px-3 py-3.5 font-medium">${esc(pd.nama)}</td>
+            <td class="px-3 py-3.5 whitespace-nowrap">${badge}</td>
+            <td class="py-3.5 pr-4 pl-3 text-center">
+              <button type="button" data-menu-id="${pd.id}" aria-label="Aksi" aria-haspopup="menu"
+                class="inline-grid h-8 w-8 place-items-center rounded-lg text-[#7a6360] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#b09896] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-three-dots"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    searchInput.addEventListener('input', renderTable);
+    renderTable();
+
+    // Row dropdown menu
+    const rowMenu = document.getElementById('rowMenu');
+    const rmLihat = document.getElementById('rm-lihat');
+    const rmTambah = document.getElementById('rm-tambah');
+    let activePdId = null;
+
+    const closeRowMenu = () => {
+      rowMenu.classList.add('hidden');
+      activePdId = null;
+    };
+
+    tbody.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-menu-id]');
+      if (!btn) return;
+      e.stopPropagation();
+      const id = Number(btn.dataset.menuId);
+      if (activePdId === id && !rowMenu.classList.contains('hidden')) {
+        closeRowMenu();
+        return;
+      }
+      activePdId = id;
+      rmLihat.href = `admin-pd-detail.html?id=${encodeURIComponent(id)}`;
+      const r = btn.getBoundingClientRect();
+      rowMenu.classList.remove('hidden');
+      const w = rowMenu.offsetWidth;
+      const h = rowMenu.offsetHeight;
+      rowMenu.style.left = Math.max(8, r.right - w) + 'px';
+      rowMenu.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - h - 4 : r.bottom + 4) + 'px';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!rowMenu.contains(e.target)) closeRowMenu();
+    });
+    window.addEventListener('scroll', closeRowMenu, true);
+    window.addEventListener('resize', closeRowMenu);
+
+    // Tambah Admin Modal + Searchable Select
+    const modal = document.getElementById('addAdminModal');
+    const pdNameEl = document.getElementById('addAdminPdName');
+    const selectWrapper = document.getElementById('pegawaiSelectWrapper');
+    const pegawaiSearch = document.getElementById('pegawaiSearch');
+    const pegawaiClear = document.getElementById('pegawaiClear');
+    const pegawaiToggle = document.getElementById('pegawaiToggle');
+    const pegawaiListbox = document.getElementById('pegawaiListbox');
+    const pegawaiResult = document.getElementById('pegawaiResult');
+    const btnJadikan = document.getElementById('btnJadikanAdmin');
+
+    let targetPdId = null;
+    let selectedPegawai = null;
+
+    const closeListbox = () => {
+      pegawaiListbox.classList.add('hidden');
+      pegawaiSearch.setAttribute('aria-expanded', 'false');
+    };
+
+    const clearSelection = () => {
+      selectedPegawai = null;
+      pegawaiResult.classList.add('hidden');
+      btnJadikan.classList.add('hidden');
+      btnJadikan.classList.remove('inline-flex');
+      pegawaiClear.classList.add('hidden');
+      pegawaiClear.classList.remove('grid');
+    };
+
+    const showSelection = (p) => {
+      selectedPegawai = p;
+      pegawaiSearch.value = p.nama;
+      document.getElementById('res-nama').textContent = p.nama;
+      document.getElementById('res-nip').textContent = p.nip;
+      document.getElementById('res-unit').textContent = p.unitKerja;
+      document.getElementById('res-jabatan').textContent = p.jabatan;
+      pegawaiResult.classList.remove('hidden');
+      btnJadikan.classList.remove('hidden');
+      btnJadikan.classList.add('inline-flex');
+      pegawaiClear.classList.remove('hidden');
+      pegawaiClear.classList.add('grid');
+      closeListbox();
+    };
+
+    const renderOptions = (query = '') => {
+      const q = query.trim().toLowerCase();
+      const matches = PEGAWAI_POOL.filter((p) =>
+        !q ||
+        p.nama.toLowerCase().includes(q) ||
+        p.nip.toLowerCase().includes(q) ||
+        p.jabatan.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        pegawaiListbox.innerHTML = '<li class="px-3 py-4 text-center text-sm text-[#7a6360] dark:text-[#b09896]">Data pegawai tidak ditemukan.</li>';
+      } else {
+        pegawaiListbox.innerHTML = matches.map((p) => {
+          const isSelected = selectedPegawai && selectedPegawai.id === p.id;
+          return `
+            <li role="option" aria-selected="${isSelected}" data-pegawai-id="${p.id}"
+              class="cursor-pointer rounded-lg px-3 py-2 text-sm transition-colors hover:bg-brand-dark/10 dark:hover:bg-[#2c1d1b] ${isSelected ? 'bg-brand-dark/10 dark:bg-[#2c1d1b]' : ''}">
+              <div class="font-semibold text-[#2b1f1e] dark:text-[#f3e8e6]">${esc(p.nama)}</div>
+              <div class="text-xs text-[#7a6360] dark:text-[#b09896]">${esc(p.nip)} · ${esc(p.jabatan)}</div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      pegawaiListbox.classList.remove('hidden');
+      pegawaiSearch.setAttribute('aria-expanded', 'true');
+    };
+
+    const openModal = (pdId) => {
+      targetPdId = pdId;
+      const pd = pds.find((x) => x.id === pdId);
+      pdNameEl.textContent = pd ? pd.nama : '';
+      pegawaiSearch.value = '';
+      clearSelection();
+      closeListbox();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => pegawaiSearch.focus(), 50);
+    };
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      targetPdId = null;
+      pegawaiSearch.value = '';
+      clearSelection();
+      closeListbox();
+    };
+
+    rmTambah.addEventListener('click', () => {
+      const id = activePdId;
+      closeRowMenu();
+      if (id !== null) openModal(id);
+    });
+
+    pegawaiSearch.addEventListener('focus', () => renderOptions(selectedPegawai ? '' : pegawaiSearch.value));
+    pegawaiSearch.addEventListener('input', () => {
+      if (selectedPegawai && pegawaiSearch.value !== selectedPegawai.nama) {
+        clearSelection();
+      }
+      renderOptions(pegawaiSearch.value);
+    });
+
+    pegawaiToggle.addEventListener('click', () => {
+      if (pegawaiListbox.classList.contains('hidden')) {
+        renderOptions(selectedPegawai ? '' : pegawaiSearch.value);
+        pegawaiSearch.focus();
+      } else {
+        closeListbox();
+      }
+    });
+
+    pegawaiClear.addEventListener('click', () => {
+      pegawaiSearch.value = '';
+      clearSelection();
+      renderOptions('');
+      pegawaiSearch.focus();
+    });
+
+    pegawaiListbox.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-pegawai-id]');
+      if (!opt) return;
+      const p = PEGAWAI_POOL.find((x) => x.id === Number(opt.dataset.pegawaiId));
+      if (p) showSelection(p);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!selectWrapper.contains(e.target)) closeListbox();
+    });
+
+    modal.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeModal));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    btnJadikan.addEventListener('click', () => {
+      if (!selectedPegawai || targetPdId === null) return;
+      const pd = pds.find((x) => x.id === targetPdId);
+      if (!pd) return;
+      if (!pd.admins) pd.admins = [];
+      if (pd.admins.some((a) => a.nip === selectedPegawai.nip)) {
+        toast('Pegawai sudah menjadi admin di PD ini.', 'error');
+        return;
+      }
+      pd.admins.push({ ...selectedPegawai });
+      savePds(pds);
+      renderTable();
+      toast(`${selectedPegawai.nama} berhasil dijadikan admin.`);
+      closeModal();
+    });
+
+    // Shell interactions
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const root = document.documentElement;
+    const themeIcon = document.getElementById('theme-icon');
+
+    const toggleMenu = () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    };
+    document.getElementById('toggle').addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    const syncTheme = () => {
+      themeIcon.className = 'bi ' + (root.classList.contains('dark') ? 'bi-sun' : 'bi-moon-stars');
+    };
+    syncTheme();
+    document.getElementById('theme').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) { }
+      syncTheme();
+    });
+
+    const body = document.body;
+    const collapseIcon = document.getElementById('collapse-icon');
+    const collapseBtn = document.getElementById('collapse');
+    const syncCollapse = () => {
+      const isCollapsed = body.classList.contains('collapsed');
+      collapseIcon.className = 'bi ' + (isCollapsed ? 'bi-chevron-bar-right' : 'bi-chevron-bar-left');
+      collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+      collapseBtn.setAttribute('aria-label', isCollapsed ? 'Perluas menu samping' : 'Ciutkan menu samping');
+    };
+    try { if (localStorage.getItem('sidebar') === 'collapsed') body.classList.add('collapsed'); } catch (e) { }
+    syncCollapse();
+    collapseBtn.addEventListener('click', () => {
+      body.classList.toggle('collapsed');
+      try { localStorage.setItem('sidebar', body.classList.contains('collapsed') ? 'collapsed' : 'open'); } catch (e) { }
+      syncCollapse();
+    });
+
+    const userBtn = document.getElementById('user-menu-btn');
+    const userDropdown = document.getElementById('user-dropdown');
+    const userWrapper = document.getElementById('user-menu-wrapper');
+    userBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = !userDropdown.classList.contains('hidden');
+      userDropdown.classList.toggle('hidden', isOpen);
+      userBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!userWrapper.contains(e.target)) {
+        userDropdown.classList.add('hidden');
+        userBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        userDropdown.classList.add('hidden');
+        userBtn.setAttribute('aria-expanded', 'false');
+        closeRowMenu();
+        if (!pegawaiListbox.classList.contains('hidden')) {
+          closeListbox();
+        } else if (!modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

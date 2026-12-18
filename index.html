@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAPOR BUNDA – Dashboard</title>
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (m === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @theme {
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Inter', sans-serif;
+      --color-brand-dark: #8b1e24;
+      --color-brand-active: #9d2228;
+      --color-brand-light: #a62e2e;
+      --color-brand-accent: #FACC15;
+    }
+  </style>
+</head>
+
+<body class="group/body bg-[#fbf6f5] font-sans text-[#2b1f1e] antialiased selection:bg-brand-active selection:text-white dark:bg-[#150f0e] dark:text-[#f3e8e6]">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" aria-label="Menu utama"
+    class="fixed inset-y-0 left-0 z-40 flex w-[264px] -translate-x-full flex-col bg-brand-dark px-4 py-5 text-red-50 transition-all duration-200 ease-out lg:translate-x-0 lg:group-[.collapsed]/body:w-[76px] lg:group-[.collapsed]/body:px-3">
+
+    <a href="index.html"
+      class="font-display flex items-center gap-3 px-2 pt-1 pb-6 text-white no-underline lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:px-0">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-white text-xl text-brand-dark shadow-sm">
+        <i class="bi bi-grid-1x2"></i>
+      </span>
+      <span class="min-w-0 lg:group-[.collapsed]/body:hidden">
+        <span class="block truncate text-xl font-bold leading-tight tracking-tight">LAPOR BUNDA</span>
+        <span class="block truncate font-sans text-xs font-normal text-red-200">superadmin panel</span>
+      </span>
+    </a>
+
+    <div
+      class="px-3 pt-2 pb-1.5 text-[0.75rem] font-medium uppercase tracking-wider text-red-200/80 lg:group-[.collapsed]/body:mx-2 lg:group-[.collapsed]/body:my-3 lg:group-[.collapsed]/body:h-px lg:group-[.collapsed]/body:bg-brand-light lg:group-[.collapsed]/body:p-0 lg:group-[.collapsed]/body:text-[0px]">
+      Navigasi
+    </div>
+
+    <nav class="flex flex-col gap-1">
+      <a href="index.html" data-label="Dashboard"
+        class="relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors bg-brand-active font-semibold text-white shadow-[inset_3px_0_0_var(--color-brand-accent)] lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-grid-1x2 text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Dashboard</span>
+      </a>
+
+      <a href="admin-pd.html" data-label="Kelola Admin PD"
+        class="relative flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors text-red-100 hover:bg-brand-light hover:text-white lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-people text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Kelola Admin PD</span>
+      </a>
+    </nav>
+
+    <a href="#" data-label="Keluar"
+      class="relative mt-auto flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm text-red-100 transition-colors hover:bg-brand-light hover:text-white lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+      <i class="bi bi-box-arrow-right text-base"></i>
+      <span class="truncate lg:group-[.collapsed]/body:hidden">Keluar</span>
+    </a>
+  </aside>
+
+  <!-- Mobile Backdrop -->
+  <div id="overlay" class="fixed inset-0 z-30 hidden bg-black/50 lg:hidden"></div>
+
+  <!-- Main Wrapper -->
+  <div class="transition-[margin] duration-200 ease-out lg:ml-[264px] lg:group-[.collapsed]/body:ml-[76px]">
+
+    <!-- Topbar -->
+    <header
+      class="sticky top-0 z-20 flex items-center gap-3 border-b border-[#f0e1de] bg-[#fbf6f5]/90 px-3 py-2.5 backdrop-blur-md lg:px-6 dark:border-[#3a2826] dark:bg-[#150f0e]/90">
+      <button id="toggle" type="button" aria-label="Buka menu"
+        class="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active lg:hidden dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+        <i class="bi bi-list text-xl"></i>
+      </button>
+
+      <button id="collapse" type="button" aria-label="Ciutkan menu samping" aria-expanded="true"
+        class="hidden h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active lg:grid dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+        <i class="bi bi-chevron-bar-left" id="collapse-icon"></i>
+      </button>
+
+      <h2 class="mb-0 font-display text-base font-semibold">Dashboard</h2>
+
+      <div class="ml-auto flex items-center gap-3">
+        <button id="theme" type="button" aria-label="Ganti tema terang/gelap"
+          class="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+          <i class="bi bi-moon-stars" id="theme-icon"></i>
+        </button>
+
+        <div class="relative" id="user-menu-wrapper">
+          <button type="button" id="user-menu-btn" aria-expanded="false" aria-haspopup="true"
+            class="flex items-center gap-2.5 text-left text-inherit focus:outline-none">
+            <span class="hidden text-right leading-tight sm:block">
+              <span class="block text-sm font-semibold">Andaru Krido Utomo, A.Md</span>
+              <span class="block text-xs text-[#7a6360] dark:text-[#b09896]">NIP 198605242020121004</span>
+            </span>
+            <span class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-brand-dark text-sm font-semibold text-white">
+              AK
+            </span>
+          </button>
+
+          <ul id="user-dropdown" role="menu"
+            class="absolute right-0 mt-2 hidden w-48 origin-top-right rounded-xl border border-[#f0e1de] bg-white py-1.5 shadow-lg dark:border-[#3a2826] dark:bg-[#211716]">
+            <li>
+              <a href="#" role="menuitem"
+                class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-person-gear mr-2.5"></i>Kelola akun
+              </a>
+            </li>
+            <li>
+              <a href="#" role="menuitem"
+                class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-box-arrow-right mr-2.5"></i>Keluar
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main class="p-4 lg:p-6">
+      <!-- Welcome & Help Grid -->
+      <div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <section
+            class="relative h-full overflow-hidden rounded-[20px] bg-brand-active p-6 text-white sm:p-8 after:pointer-events-none after:absolute after:-top-[60px] after:-right-[60px] after:h-[260px] after:w-[260px] after:rounded-full after:border-[44px] after:border-white/15 after:content-[''] dark:bg-brand-dark">
+            <div class="relative z-10">
+              <h1 class="mb-3 max-w-[24ch] font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold leading-tight">
+                Selamat datang, Superadmin.
+              </h1>
+              <p class="mb-6 max-w-[52ch] text-red-100">
+                Kelola penugasan Admin Perangkat Daerah untuk mendukung operasional LAPOR BUNDA di lingkungan Pemerintah Kabupaten Ponorogo.
+              </p>
+              <a href="admin-pd.html"
+                class="inline-flex items-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-red-50">
+                <i class="bi bi-people mr-2"></i>Kelola Admin PD
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <div class="lg:col-span-4">
+          <aside
+            class="h-full rounded-2xl border border-[#f0e1de] border-t-4 border-t-brand-accent bg-white p-6 dark:border-[#3a2826] dark:border-t-brand-accent dark:bg-[#211716]">
+            <h3 class="mb-3 font-display text-base font-bold">Butuh bantuan?</h3>
+            <p class="mb-3 text-sm text-[#7a6360] dark:text-[#b09896]">
+              Tim teknis siap membantu jika terjadi kendala pengelolaan admin Perangkat Daerah.
+            </p>
+            <p class="mb-2 text-sm">
+              <i class="bi bi-telephone mr-2 text-[#7a6360] dark:text-[#b09896]"></i>0352 – 2557 8448
+            </p>
+            <p class="mb-4 text-sm">
+              <i class="bi bi-envelope mr-2 text-[#7a6360] dark:text-[#b09896]"></i>inspektorat@ponorogo.go.id
+            </p>
+            <a href="#"
+              class="inline-flex items-center rounded-lg border border-[#f0e1de] px-3 py-1.5 text-sm font-medium transition-colors hover:border-brand-active hover:text-brand-active dark:border-[#3a2826] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+              Buka panduan
+            </a>
+          </aside>
+        </div>
+      </div>
+
+      <!-- KPI Cards (2 cards) -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+          <i class="bi bi-building grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-dark/10 text-xl text-brand-dark dark:bg-brand-active/25 dark:text-brand-accent"></i>
+          <div>
+            <div id="kpi-pd" class="font-display text-3xl font-bold leading-none">0</div>
+            <div class="mt-1.5 text-sm text-[#7a6360] dark:text-[#b09896]">Jumlah Perangkat Daerah</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+          <i class="bi bi-person-badge grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"></i>
+          <div>
+            <div id="kpi-admin" class="font-display text-3xl font-bold leading-none">0</div>
+            <div class="mt-1.5 text-sm text-[#7a6360] dark:text-[#b09896]">Jumlah Admin PD</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_PDS = [
+      {
+        id: 1,
+        nama: 'Dinas Perhubungan',
+        admins: [
+          { id: 101, nama: 'Budi Santoso, S.Sos', nip: '198503122010011008', unitKerja: 'Dinas Perhubungan', jabatan: 'Pranata Komputer Ahli Muda' }
+        ]
+      },
+      {
+        id: 2,
+        nama: 'Dinas Komunikasi, Informatika dan Statistik',
+        admins: [
+          { id: 102, nama: 'Andaru Krido Utomo, A.Md', nip: '198605242020121004', unitKerja: 'Dinas Komunikasi, Informatika dan Statistik', jabatan: 'Pranata Komputer Terampil' },
+          { id: 103, nama: 'Siti Aminah, S.Kom', nip: '199108152019032012', unitKerja: 'Dinas Komunikasi, Informatika dan Statistik', jabatan: 'Analis Sistem Informasi' }
+        ]
+      },
+      { id: 3, nama: 'Dinas Kesehatan', admins: [] },
+      { id: 4, nama: 'Dinas Pendidikan', admins: [] },
+      { id: 5, nama: 'Dinas Sosial Pemberdayaan Perempuan dan Perlindungan Anak', admins: [] },
+      { id: 6, nama: 'Inspektorat', admins: [] },
+      { id: 7, nama: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia', admins: [] }
+    ];
+
+    const PEGAWAI_POOL = [
+      { id: 201, nama: 'Rina Kusuma, S.Kom', nip: '199004122018032001', unitKerja: 'Dinas Perhubungan', jabatan: 'Analis Data dan Informasi' },
+      { id: 202, nama: 'Hendra Wijaya, A.Md', nip: '198811032015021004', unitKerja: 'Dinas Kesehatan', jabatan: 'Pengolah Data' },
+      { id: 203, nama: 'Dewi Lestari, S.Pd', nip: '198706202011012010', unitKerja: 'Dinas Pendidikan', jabatan: 'Analis Kurikulum' },
+      { id: 204, nama: 'Agus Pratama, S.E', nip: '198402142009031002', unitKerja: 'Inspektorat', jabatan: 'Auditor Ahli Muda' },
+      { id: 205, nama: 'Yuni Kartika, S.Psi', nip: '199305192020122015', unitKerja: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia', jabatan: 'Analis SDM Aparatur' },
+      { id: 206, nama: 'Fajar Nugroho, S.Sos', nip: '199201082019031007', unitKerja: 'Dinas Sosial Pemberdayaan Perempuan dan Perlindungan Anak', jabatan: 'Penyuluh Sosial' }
+    ];
+
+    const loadPds = () => {
+      try {
+        const raw = localStorage.getItem('lb_pds');
+        if (raw) return JSON.parse(raw);
+      } catch (e) { }
+      try { localStorage.setItem('lb_pds', JSON.stringify(DEFAULT_PDS)); } catch (e) { }
+      return DEFAULT_PDS;
+    };
+
+    const savePds = (data) => {
+      try { localStorage.setItem('lb_pds', JSON.stringify(data)); } catch (e) { }
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const toast = (msg, type = 'success') => {
+      const el = document.createElement('div');
+      el.setAttribute('role', 'alert');
+      el.className = 'flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ' + (type === 'error' ? 'bg-red-600' : 'bg-emerald-600');
+      el.innerHTML = '<span></span><button type="button" aria-label="Tutup" class="opacity-80 hover:opacity-100"><i class="bi bi-x-lg"></i></button>';
+      el.firstElementChild.textContent = msg;
+      el.lastElementChild.addEventListener('click', () => el.remove());
+      document.getElementById('toasts').appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    };
+
+    const pds = loadPds();
+    document.getElementById('kpi-pd').textContent = pds.length;
+    document.getElementById('kpi-admin').textContent = pds.reduce((sum, pd) => sum + (pd.admins ? pd.admins.length : 0), 0);
+
+    // Shell interactions
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const root = document.documentElement;
+    const themeIcon = document.getElementById('theme-icon');
+
+    const toggleMenu = () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    };
+    document.getElementById('toggle').addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    const syncTheme = () => {
+      themeIcon.className = 'bi ' + (root.classList.contains('dark') ? 'bi-sun' : 'bi-moon-stars');
+    };
+    syncTheme();
+    document.getElementById('theme').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) { }
+      syncTheme();
+    });
+
+    const body = document.body;
+    const collapseIcon = document.getElementById('collapse-icon');
+    const collapseBtn = document.getElementById('collapse');
+    const syncCollapse = () => {
+      const isCollapsed = body.classList.contains('collapsed');
+      collapseIcon.className = 'bi ' + (isCollapsed ? 'bi-chevron-bar-right' : 'bi-chevron-bar-left');
+      collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+      collapseBtn.setAttribute('aria-label', isCollapsed ? 'Perluas menu samping' : 'Ciutkan menu samping');
+    };
+    try { if (localStorage.getItem('sidebar') === 'collapsed') body.classList.add('collapsed'); } catch (e) { }
+    syncCollapse();
+    collapseBtn.addEventListener('click', () => {
+      body.classList.toggle('collapsed');
+      try { localStorage.setItem('sidebar', body.classList.contains('collapsed') ? 'collapsed' : 'open'); } catch (e) { }
+      syncCollapse();
+    });
+
+    const userBtn = document.getElementById('user-menu-btn');
+    const userDropdown = document.getElementById('user-dropdown');
+    const userWrapper = document.getElementById('user-menu-wrapper');
+    userBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = !userDropdown.classList.contains('hidden');
+      userDropdown.classList.toggle('hidden', isOpen);
+      userBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!userWrapper.contains(e.target)) {
+        userDropdown.classList.add('hidden');
+        userBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        userDropdown.classList.add('hidden');
+        userBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+
+</html>

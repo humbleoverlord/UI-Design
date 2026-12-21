@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAPOR BUNDA – Executive Dashboard</title>
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (m === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @theme {
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Inter', sans-serif;
+      --color-brand-dark: #8b1e24;
+      --color-brand-active: #9d2228;
+      --color-brand-light: #a62e2e;
+      --color-brand-accent: #FACC15;
+    }
+  </style>
+  <style>
+    /* Custom scrollbar for tables and sidebar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 30, 36, 0.25);
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(250, 204, 21, 0.25);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="group/body bg-[#fbf6f5] font-sans text-[#2b1f1e] antialiased selection:bg-brand-active selection:text-white dark:bg-[#150f0e] dark:text-[#f3e8e6]">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" aria-label="Menu utama"
+    class="fixed inset-y-0 left-0 z-40 flex w-[264px] -translate-x-full flex-col bg-brand-dark px-4 py-5 text-red-50 transition-all duration-200 ease-out lg:translate-x-0 lg:group-[.collapsed]/body:w-[76px] lg:group-[.collapsed]/body:px-3">
+
+    <a href="#aktif" onclick="switchPage('aktif'); return false;"
+      class="font-display flex items-center gap-3 px-2 pt-1 pb-6 text-white no-underline lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:px-0">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-white text-xl text-brand-dark shadow-sm">
+        <i class="bi bi-grid-1x2"></i>
+      </span>
+      <span class="min-w-0 lg:group-[.collapsed]/body:hidden">
+        <span class="block truncate text-xl font-bold leading-tight tracking-tight">LAPOR BUNDA</span>
+        <span class="block truncate font-sans text-xs font-normal text-red-200">executive dashboard</span>
+      </span>
+    </a>
+
+    <div
+      class="px-3 pt-2 pb-1.5 text-[0.75rem] font-medium uppercase tracking-wider text-red-200/80 lg:group-[.collapsed]/body:mx-2 lg:group-[.collapsed]/body:my-3 lg:group-[.collapsed]/body:h-px lg:group-[.collapsed]/body:bg-brand-light lg:group-[.collapsed]/body:p-0 lg:group-[.collapsed]/body:text-[0px]">
+      Ringkasan Eksekutif
+    </div>
+
+    <nav class="flex flex-col gap-1" id="sidebar-nav">
+      <button type="button" data-page="aktif" data-label="Laporan Aktif"
+        class="nav-item relative flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm transition-colors bg-brand-active font-semibold text-white shadow-[inset_3px_0_0_var(--color-brand-accent)] lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-activity text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Laporan Aktif</span>
+      </button>
+
+      <button type="button" data-page="bulanan" data-label="Laporan Bulanan"
+        class="nav-item relative flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm transition-colors text-red-100 hover:bg-brand-light hover:text-white lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-calendar-month text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Laporan Bulanan</span>
+      </button>
+
+      <button type="button" data-page="tahunan" data-label="Laporan Tahunan"
+        class="nav-item relative flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-sm transition-colors text-red-100 hover:bg-brand-light hover:text-white lg:group-[.collapsed]/body:justify-center lg:group-[.collapsed]/body:hover:after:pointer-events-none lg:group-[.collapsed]/body:hover:after:absolute lg:group-[.collapsed]/body:hover:after:left-[calc(100%+14px)] lg:group-[.collapsed]/body:hover:after:top-1/2 lg:group-[.collapsed]/body:hover:after:z-50 lg:group-[.collapsed]/body:hover:after:-translate-y-1/2 lg:group-[.collapsed]/body:hover:after:whitespace-nowrap lg:group-[.collapsed]/body:hover:after:rounded-lg lg:group-[.collapsed]/body:hover:after:bg-gray-900 lg:group-[.collapsed]/body:hover:after:px-3 lg:group-[.collapsed]/body:hover:after:py-1.5 lg:group-[.collapsed]/body:hover:after:text-xs lg:group-[.collapsed]/body:hover:after:font-medium lg:group-[.collapsed]/body:hover:after:text-white lg:group-[.collapsed]/body:hover:after:shadow-lg lg:group-[.collapsed]/body:hover:after:content-[attr(data-label)]">
+        <i class="bi bi-calendar3 text-base"></i>
+        <span class="truncate lg:group-[.collapsed]/body:hidden">Laporan Tahunan</span>
+      </button>
+    </nav>
+
+    <div class="mt-auto rounded-xl bg-white/10 p-3.5 text-xs text-red-100 lg:group-[.collapsed]/body:hidden">
+      <div class="mb-1 flex items-center gap-1.5 font-semibold text-white">
+        <i class="bi bi-info-circle text-brand-accent"></i> Pemkab Ponorogo
+      </div>
+      <p class="leading-relaxed text-red-100/80">
+        Data diperbarui per <strong class="text-white">Desember 2026</strong>. Klik segmen chart untuk memfilter rincian.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Mobile Backdrop -->
+  <div id="overlay" class="fixed inset-0 z-30 hidden bg-black/50 lg:hidden"></div>
+
+  <!-- Main Wrapper -->
+  <div class="transition-[margin] duration-200 ease-out lg:ml-[264px] lg:group-[.collapsed]/body:ml-[76px]">
+
+    <!-- Topbar -->
+    <header
+      class="sticky top-0 z-20 flex items-center gap-3 border-b border-[#f0e1de] bg-[#fbf6f5]/90 px-3 py-2.5 backdrop-blur-md lg:px-6 dark:border-[#3a2826] dark:bg-[#150f0e]/90">
+      <button id="toggle" type="button" aria-label="Buka menu"
+        class="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active lg:hidden dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+        <i class="bi bi-list text-xl"></i>
+      </button>
+
+      <button id="collapse" type="button" aria-label="Ciutkan menu samping" aria-expanded="true"
+        class="hidden h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active lg:grid dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+        <i class="bi bi-chevron-bar-left" id="collapse-icon"></i>
+      </button>
+
+      <div class="min-w-0">
+        <h2 id="page-title" class="mb-0 truncate font-display text-base font-semibold">Laporan Aktif</h2>
+        <p id="page-subtitle" class="hidden truncate text-xs text-[#7a6360] sm:block dark:text-[#b09896]">Monitoring laporan masuk yang belum ditangani &amp; status SLA</p>
+      </div>
+
+      <div class="ml-auto flex items-center gap-3">
+        <button id="theme" type="button" aria-label="Ganti tema terang/gelap"
+          class="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-[#f0e1de] bg-white text-[#2b1f1e] transition-colors hover:border-brand-active hover:text-brand-active dark:border-[#3a2826] dark:bg-[#211716] dark:text-[#f3e8e6] dark:hover:border-brand-accent dark:hover:text-brand-accent">
+          <i class="bi bi-moon-stars" id="theme-icon"></i>
+        </button>
+
+        <div class="relative" id="user-menu-wrapper">
+          <button type="button" id="user-menu-btn" aria-expanded="false" aria-haspopup="true"
+            class="flex items-center gap-2.5 text-left text-inherit focus:outline-none">
+            <span class="hidden text-right leading-tight sm:block">
+              <span class="block text-sm font-semibold">Andaru Krido Utomo, A.Md</span>
+              <span class="block text-xs text-[#7a6360] dark:text-[#b09896]">NIP 198605242020121004</span>
+            </span>
+            <span class="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-brand-dark text-sm font-semibold text-white">
+              AK
+            </span>
+          </button>
+
+          <ul id="user-dropdown" role="menu"
+            class="absolute right-0 mt-2 hidden w-48 origin-top-right rounded-xl border border-[#f0e1de] bg-white py-1.5 shadow-lg dark:border-[#3a2826] dark:bg-[#211716]">
+            <li>
+              <a href="#" role="menuitem" onclick="return false;"
+                class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-person-gear mr-2.5"></i>Kelola akun
+              </a>
+            </li>
+            <li>
+              <a href="#" role="menuitem" onclick="return false;"
+                class="flex items-center px-4 py-2 text-sm text-[#2b1f1e] transition-colors hover:bg-brand-dark/10 hover:text-brand-dark dark:text-[#f3e8e6] dark:hover:bg-[#2c1d1b] dark:hover:text-brand-accent">
+                <i class="bi bi-box-arrow-right mr-2.5"></i>Keluar
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main class="p-4 lg:p-6">
+
+      <!-- ========================================================= -->
+      <!-- HALAMAN A: LAPORAN AKTIF (BELUM DITANGANI)                -->
+      <!-- ========================================================= -->
+      <section id="view-aktif" class="page-view space-y-5">
+        <!-- Executive Header Banner -->
+        <div class="flex flex-col gap-3 rounded-2xl border border-[#f0e1de] bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#3a2826] dark:bg-[#211716]">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#7a6360] dark:text-[#b09896]">Pantauan Langsung</span>
+            </div>
+            <h1 class="mt-0.5 font-display text-lg font-bold sm:text-xl">Laporan Warga Aktif (Belum Ditangani)</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#fbf6f5] px-3 py-1.5 text-xs font-medium text-[#7a6360] dark:bg-[#150f0e] dark:text-[#b09896]">
+              <i class="bi bi-clock-history"></i> Posisi: Senin, 21 Des 2026
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI Row (4 cards) -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-inbox grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-dark/10 text-xl text-brand-dark dark:bg-brand-active/25 dark:text-brand-accent"></i>
+            <div>
+              <div id="a-kpi-total" class="font-display text-3xl font-bold leading-none">0</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Total Belum Ditangani</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-shield-check grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-100 text-xl text-blue-600 dark:bg-blue-950/70 dark:text-blue-400"></i>
+            <div>
+              <div id="a-kpi-aktif" class="font-display text-3xl font-bold leading-none text-blue-600 dark:text-blue-400">0</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">SLA Masih Aktif</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-exclamation-triangle grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-red-100 text-xl text-red-600 dark:bg-red-950/70 dark:text-red-400"></i>
+            <div>
+              <div id="a-kpi-telat" class="font-display text-3xl font-bold leading-none text-red-600 dark:text-red-400">0</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">SLA Sudah Terlambat</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-percent grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber-100 text-xl text-amber-600 dark:bg-amber-950/70 dark:text-amber-400"></i>
+            <div>
+              <div id="a-kpi-pct" class="font-display text-3xl font-bold leading-none text-amber-600 dark:text-amber-400">0%</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Persentase Keterlambatan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <!-- Donut Chart: Status SLA -->
+          <div class="flex flex-col rounded-2xl border border-[#f0e1de] bg-white p-5 lg:col-span-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold">Status SLA Laporan Aktif</h3>
+                <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Klik bagian chart untuk memfilter rincian di samping</p>
+              </div>
+            </div>
+
+            <!-- Accessibility quick filter pills -->
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <button type="button" onclick="setAktifFilter('all')" id="a-pill-all"
+                class="rounded-full px-3 py-1 text-xs font-semibold transition-colors bg-brand-dark text-white">
+                Semua
+              </button>
+              <button type="button" onclick="setAktifFilter('aktif')" id="a-pill-aktif"
+                class="rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:border-blue-500 hover:text-blue-600 dark:border-[#3a2826] dark:text-[#b09896]">
+                SLA Aktif
+              </button>
+              <button type="button" onclick="setAktifFilter('telat')" id="a-pill-telat"
+                class="rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:border-red-500 hover:text-red-600 dark:border-[#3a2826] dark:text-[#b09896]">
+                SLA Terlambat
+              </button>
+            </div>
+
+            <div class="chart-container mx-auto h-[260px] max-w-[300px]">
+              <canvas id="chart-a-donut"></canvas>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 border-t border-[#f0e1de] pt-4 text-center dark:border-[#3a2826]">
+              <div>
+                <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">
+                  <span class="h-2.5 w-2.5 rounded-full bg-blue-600"></span> SLA Aktif
+                </div>
+                <div id="a-legend-aktif" class="mt-1 text-lg font-bold">0</div>
+              </div>
+              <div>
+                <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">
+                  <span class="h-2.5 w-2.5 rounded-full bg-red-600"></span> SLA Terlambat
+                </div>
+                <div id="a-legend-telat" class="mt-1 text-lg font-bold">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bar Chart: Rincian per PD / Kategori -->
+          <div class="flex flex-col rounded-2xl border border-[#f0e1de] bg-white p-5 lg:col-span-7 dark:border-[#3a2826] dark:bg-[#211716]">
+            <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-base font-bold">Rincian Laporan Aktif</h3>
+                  <span id="a-filter-badge" class="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                    Semua Status
+                  </span>
+                  <button type="button" id="a-reset-btn" onclick="setAktifFilter('all')"
+                    class="hidden text-xs font-medium text-brand-active underline hover:opacity-80 dark:text-brand-accent">
+                    Reset Filter
+                  </button>
+                </div>
+                <p id="a-bar-desc" class="mt-0.5 text-xs text-[#7a6360] dark:text-[#b09896]">Perbandingan jumlah laporan SLA masih aktif vs terlambat</p>
+              </div>
+            </div>
+
+            <!-- Controls Row -->
+            <div class="mb-4 flex flex-wrap items-center gap-2">
+              <!-- Dimensi Toggle -->
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setAktifDim('pd')" id="a-dim-pd"
+                  class="rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  Perangkat Daerah
+                </button>
+                <button type="button" onclick="setAktifDim('kat')" id="a-dim-kat"
+                  class="rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  Kategori
+                </button>
+              </div>
+
+              <!-- Mode Tampilan Toggle -->
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setAktifMode('compare')" id="a-mode-compare"
+                  class="rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  Bandingkan Bersandingan
+                </button>
+                <button type="button" onclick="setAktifMode('filtered')" id="a-mode-filtered"
+                  class="rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  Sesuai Filter Klik
+                </button>
+              </div>
+
+              <!-- Alternatif Chart Toggle -->
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 sm:ml-auto dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setAktifOrientation('vertical')" id="a-ori-v" title="Vertikal Bar"
+                  class="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  <i class="bi bi-bar-chart"></i>
+                </button>
+                <button type="button" onclick="setAktifOrientation('horizontal')" id="a-ori-h" title="Horizontal Stacked Bar"
+                  class="rounded-md px-2.5 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  <i class="bi bi-bar-chart-steps"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-container h-[300px]">
+              <canvas id="chart-a-bar"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Table -->
+        <div class="rounded-2xl border border-[#f0e1de] bg-white dark:border-[#3a2826] dark:bg-[#211716]">
+          <div class="flex flex-col gap-2 border-b border-[#f0e1de] p-5 sm:flex-row sm:items-center sm:justify-between dark:border-[#3a2826]">
+            <div>
+              <h3 class="font-display text-base font-bold">Daftar Laporan Prioritas Belum Ditangani</h3>
+              <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Menampilkan laporan yang ikut terfilter sesuai status SLA yang dipilih</p>
+            </div>
+            <span id="a-table-count" class="inline-flex w-fit items-center rounded-full bg-[#fbf6f5] px-3 py-1 text-xs font-semibold text-[#7a6360] dark:bg-[#150f0e] dark:text-[#b09896]">
+              0 laporan
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-[#fbf6f5] text-xs font-semibold uppercase tracking-wider text-[#7a6360] dark:bg-[#150f0e] dark:text-[#b09896]">
+                <tr>
+                  <th class="px-5 py-3">ID</th>
+                  <th class="px-5 py-3">Judul Laporan</th>
+                  <th class="px-5 py-3">Kategori</th>
+                  <th class="px-5 py-3">Perangkat Daerah</th>
+                  <th class="px-5 py-3">Batas SLA</th>
+                  <th class="px-5 py-3">Sisa / Telat</th>
+                  <th class="px-5 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="a-table-body" class="divide-y divide-[#f0e1de] dark:divide-[#3a2826]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- HALAMAN B: LAPORAN BULANAN                                -->
+      <!-- ========================================================= -->
+      <section id="view-bulanan" class="page-view hidden space-y-5">
+        <!-- Header & Month Filter -->
+        <div class="flex flex-col gap-3 rounded-2xl border border-[#f0e1de] bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#3a2826] dark:bg-[#211716]">
+          <div>
+            <h1 class="font-display text-lg font-bold sm:text-xl">Rangkuman Laporan Bulanan</h1>
+            <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Evaluasi volume masuk, distribusi kategori/PD, dan kepatuhan SLA bulanan</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="b-month-select" class="text-xs font-semibold text-[#7a6360] dark:text-[#b09896]">Bulan:</label>
+            <select id="b-month-select"
+              class="rounded-xl border border-[#f0e1de] bg-[#fbf6f5] px-3.5 py-2 text-sm font-semibold text-[#2b1f1e] focus:border-brand-active focus:outline-none dark:border-[#3a2826] dark:bg-[#150f0e] dark:text-[#f3e8e6]">
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-file-earmark-text grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-dark/10 text-xl text-brand-dark dark:bg-brand-active/25 dark:text-brand-accent"></i>
+            <div>
+              <div id="b-kpi-masuk" class="font-display text-3xl font-bold leading-none">0</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Total Laporan Masuk</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-check2-circle grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"></i>
+            <div>
+              <div id="b-kpi-selesai" class="font-display text-3xl font-bold leading-none">0</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Total Selesai</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-award grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-100 text-xl text-blue-600 dark:bg-blue-950/70 dark:text-blue-400"></i>
+            <div>
+              <div id="b-kpi-sla" class="font-display text-3xl font-bold leading-none text-emerald-600 dark:text-emerald-400">0%</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Kepatuhan Tepat SLA</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-stopwatch grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber-100 text-xl text-amber-600 dark:bg-amber-950/70 dark:text-amber-400"></i>
+            <div>
+              <div id="b-kpi-avg" class="font-display text-3xl font-bold leading-none">0 <span class="text-base font-medium">hr</span></div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Rata-rata Penyelesaian</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Distribution Chart Card -->
+        <div class="rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+          <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-display text-base font-bold">Distribusi Laporan Bulanan</h3>
+              <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Proporsi jumlah laporan berdasarkan Perangkat Daerah atau Kategori</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setBulananDistDim('pd')" id="b-dist-pd"
+                  class="rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  Perangkat Daerah
+                </button>
+                <button type="button" onclick="setBulananDistDim('kat')" id="b-dist-kat"
+                  class="rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  Kategori
+                </button>
+              </div>
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setBulananDistType('donut')" id="b-type-donut"
+                  class="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  <i class="bi bi-pie-chart"></i> Donut
+                </button>
+                <button type="button" onclick="setBulananDistType('bar')" id="b-type-bar"
+                  class="rounded-md px-2.5 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  <i class="bi bi-bar-chart-steps"></i> Horizontal Bar
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-container h-[300px]">
+            <canvas id="chart-b-dist"></canvas>
+          </div>
+        </div>
+
+        <!-- SLA Compliance Grid -->
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <!-- Donut Chart: Kepatuhan SLA -->
+          <div class="flex flex-col rounded-2xl border border-[#f0e1de] bg-white p-5 lg:col-span-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold">Kepatuhan SLA Bulanan</h3>
+                <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Klik segmen untuk filter rincian PD di samping</p>
+              </div>
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">
+                <input type="checkbox" id="b-include-proses" checked onchange="renderBulanan()"
+                  class="h-3.5 w-3.5 rounded accent-brand-dark">
+                Sertakan Proses
+              </label>
+            </div>
+            <div class="chart-container mx-auto h-[260px] max-w-[300px]">
+              <canvas id="chart-b-sla"></canvas>
+            </div>
+            <div class="mt-4 flex flex-wrap justify-center gap-2 border-t border-[#f0e1de] pt-3 dark:border-[#3a2826]">
+              <button type="button" onclick="setBulananSlaFilter('all')" id="b-sla-pill-all" class="rounded-full bg-brand-dark px-3 py-1 text-xs font-semibold text-white">Semua</button>
+              <button type="button" onclick="setBulananSlaFilter('tepat')" id="b-sla-pill-tepat" class="rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] dark:border-[#3a2826] dark:text-[#b09896]">Tepat SLA</button>
+              <button type="button" onclick="setBulananSlaFilter('lewat')" id="b-sla-pill-lewat" class="rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] dark:border-[#3a2826] dark:text-[#b09896]">Melewati SLA</button>
+            </div>
+          </div>
+
+          <!-- Bar Chart: Rincian SLA per PD -->
+          <div class="flex flex-col rounded-2xl border border-[#f0e1de] bg-white p-5 lg:col-span-7 dark:border-[#3a2826] dark:bg-[#211716]">
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-base font-bold">Detail SLA per Perangkat Daerah</h3>
+                  <span id="b-sla-badge" class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">Perbandingan</span>
+                </div>
+                <p class="mt-0.5 text-xs text-[#7a6360] dark:text-[#b09896]">Tepat SLA vs Melewati SLA tiap Perangkat Daerah</p>
+              </div>
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setBulananSlaMode('compare')" id="b-sla-mode-compare"
+                  class="rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  Bersandingan
+                </button>
+                <button type="button" onclick="setBulananSlaMode('filtered')" id="b-sla-mode-filtered"
+                  class="rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  Sesuai Klik
+                </button>
+              </div>
+            </div>
+            <div class="chart-container h-[290px]">
+              <canvas id="chart-b-sla-bar"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- HALAMAN C: LAPORAN TAHUNAN                                -->
+      <!-- ========================================================= -->
+      <section id="view-tahunan" class="page-view hidden space-y-5">
+        <!-- Header & Year Filter -->
+        <div class="flex flex-col gap-3 rounded-2xl border border-[#f0e1de] bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#3a2826] dark:bg-[#211716]">
+          <div>
+            <h1 class="font-display text-lg font-bold sm:text-xl">Laporan Eksekutif Tahunan</h1>
+            <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Tren kinerja tahunan, perbandingan antar tahun (YoY), dan peringkat Perangkat Daerah</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="c-year-select" class="text-xs font-semibold text-[#7a6360] dark:text-[#b09896]">Tahun:</label>
+            <select id="c-year-select" onchange="renderTahunan()"
+              class="rounded-xl border border-[#f0e1de] bg-[#fbf6f5] px-3.5 py-2 text-sm font-semibold text-[#2b1f1e] focus:border-brand-active focus:outline-none dark:border-[#3a2826] dark:bg-[#150f0e] dark:text-[#f3e8e6]">
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-bar-chart-line grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-dark/10 text-xl text-brand-dark dark:bg-brand-active/25 dark:text-brand-accent"></i>
+            <div>
+              <div id="c-kpi-total" class="font-display text-3xl font-bold leading-none">0</div>
+              <div id="c-kpi-yoy" class="mt-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">vs tahun lalu</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-check-all grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"></i>
+            <div>
+              <div id="c-kpi-selesai" class="font-display text-3xl font-bold leading-none">0</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Total Laporan Selesai</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-speedometer2 grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-100 text-xl text-blue-600 dark:bg-blue-950/70 dark:text-blue-400"></i>
+            <div>
+              <div id="c-kpi-sla" class="font-display text-3xl font-bold leading-none text-blue-600 dark:text-blue-400">0%</div>
+              <div class="mt-1.5 text-xs font-medium text-[#7a6360] dark:text-[#b09896]">Rata-rata Kepatuhan SLA</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <i class="bi bi-trophy grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber-100 text-xl text-amber-600 dark:bg-amber-950/70 dark:text-amber-400"></i>
+            <div class="min-w-0">
+              <div id="c-kpi-best" class="truncate font-display text-xl font-bold leading-tight">-</div>
+              <div id="c-kpi-best-pct" class="mt-1 text-xs font-semibold text-amber-600 dark:text-amber-400">PD Terbaik SLA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Trend Combo Chart -->
+        <div class="rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+          <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-display text-base font-bold">Tren Bulanan (Volume Masuk &amp; % Kepatuhan SLA)</h3>
+              <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Klik batang bulan untuk langsung membuka rincian pada Laporan Bulanan</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-1 rounded-full bg-brand-dark/10 px-2.5 py-1 text-[11px] font-semibold text-brand-dark dark:bg-brand-active/25 dark:text-brand-accent">
+              <i class="bi bi-cursor"></i> Interaktif
+            </span>
+          </div>
+          <div class="chart-container h-[300px]">
+            <canvas id="chart-c-trend"></canvas>
+          </div>
+        </div>
+
+        <!-- Yearly Distribution -->
+        <div class="rounded-2xl border border-[#f0e1de] bg-white p-5 dark:border-[#3a2826] dark:bg-[#211716]">
+          <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-display text-base font-bold">Distribusi Laporan Tahunan</h3>
+              <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Proporsi total laporan selama 1 tahun penuh</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setTahunanDistDim('pd')" id="c-dist-pd"
+                  class="rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  Perangkat Daerah
+                </button>
+                <button type="button" onclick="setTahunanDistDim('kat')" id="c-dist-kat"
+                  class="rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  Kategori
+                </button>
+              </div>
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setTahunanDistType('donut')" id="c-type-donut"
+                  class="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  <i class="bi bi-pie-chart"></i> Donut
+                </button>
+                <button type="button" onclick="setTahunanDistType('bar')" id="c-type-bar"
+                  class="rounded-md px-2.5 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  <i class="bi bi-bar-chart-steps"></i> Horizontal Bar
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-container h-[300px]">
+            <canvas id="chart-c-dist"></canvas>
+          </div>
+        </div>
+
+        <!-- Yearly SLA Grid -->
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div class="flex flex-col rounded-2xl border border-[#f0e1de] bg-white p-5 lg:col-span-5 dark:border-[#3a2826] dark:bg-[#211716]">
+            <div class="mb-3">
+              <h3 class="font-display text-base font-bold">Kepatuhan SLA Tahunan</h3>
+              <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Klik segmen untuk memfilter rincian PD</p>
+            </div>
+            <div class="chart-container mx-auto h-[260px] max-w-[300px]">
+              <canvas id="chart-c-sla"></canvas>
+            </div>
+            <div class="mt-4 flex flex-wrap justify-center gap-2 border-t border-[#f0e1de] pt-3 dark:border-[#3a2826]">
+              <button type="button" onclick="setTahunanSlaFilter('all')" id="c-sla-pill-all" class="rounded-full bg-brand-dark px-3 py-1 text-xs font-semibold text-white">Semua</button>
+              <button type="button" onclick="setTahunanSlaFilter('tepat')" id="c-sla-pill-tepat" class="rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] dark:border-[#3a2826] dark:text-[#b09896]">Tepat SLA</button>
+              <button type="button" onclick="setTahunanSlaFilter('lewat')" id="c-sla-pill-lewat" class="rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] dark:border-[#3a2826] dark:text-[#b09896]">Melewati SLA</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col rounded-2xl border border-[#f0e1de] bg-white p-5 lg:col-span-7 dark:border-[#3a2826] dark:bg-[#211716]">
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold">Rincian SLA per PD (Tahunan)</h3>
+                <p class="mt-0.5 text-xs text-[#7a6360] dark:text-[#b09896]">Perbandingan jumlah laporan Tepat SLA vs Melewati SLA</p>
+              </div>
+              <div class="inline-flex rounded-lg border border-[#f0e1de] bg-[#fbf6f5] p-0.5 dark:border-[#3a2826] dark:bg-[#150f0e]">
+                <button type="button" onclick="setTahunanSlaMode('compare')" id="c-sla-mode-compare"
+                  class="rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent">
+                  Bersandingan
+                </button>
+                <button type="button" onclick="setTahunanSlaMode('filtered')" id="c-sla-mode-filtered"
+                  class="rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white">
+                  Sesuai Klik
+                </button>
+              </div>
+            </div>
+            <div class="chart-container h-[290px]">
+              <canvas id="chart-c-sla-bar"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ranking Table -->
+        <div class="rounded-2xl border border-[#f0e1de] bg-white dark:border-[#3a2826] dark:bg-[#211716]">
+          <div class="flex flex-col gap-2 border-b border-[#f0e1de] p-5 sm:flex-row sm:items-center sm:justify-between dark:border-[#3a2826]">
+            <div>
+              <h3 class="font-display text-base font-bold">Tabel Peringkat Kinerja Perangkat Daerah</h3>
+              <p class="text-xs text-[#7a6360] dark:text-[#b09896]">Klik judul kolom untuk mengurutkan peringkat</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-[#fbf6f5] text-xs font-semibold uppercase tracking-wider text-[#7a6360] dark:bg-[#150f0e] dark:text-[#b09896]">
+                <tr>
+                  <th class="px-5 py-3">Peringkat</th>
+                  <th class="px-5 py-3">Perangkat Daerah</th>
+                  <th class="cursor-pointer px-5 py-3 hover:text-brand-dark dark:hover:text-brand-accent" onclick="sortRanking('masuk')">Total Masuk <i class="bi bi-arrow-down-up ml-1"></i></th>
+                  <th class="cursor-pointer px-5 py-3 hover:text-brand-dark dark:hover:text-brand-accent" onclick="sortRanking('selesai')">Selesai <i class="bi bi-arrow-down-up ml-1"></i></th>
+                  <th class="cursor-pointer px-5 py-3 hover:text-brand-dark dark:hover:text-brand-accent" onclick="sortRanking('tepat')">Tepat SLA <i class="bi bi-arrow-down-up ml-1"></i></th>
+                  <th class="cursor-pointer px-5 py-3 hover:text-brand-dark dark:hover:text-brand-accent" onclick="sortRanking('lewat')">Melewati SLA <i class="bi bi-arrow-down-up ml-1"></i></th>
+                  <th class="cursor-pointer px-5 py-3 hover:text-brand-dark dark:hover:text-brand-accent" onclick="sortRanking('pct')">% Kepatuhan SLA <i class="bi bi-arrow-down-up ml-1"></i></th>
+                </tr>
+              </thead>
+              <tbody id="c-ranking-body" class="divide-y divide-[#f0e1de] dark:divide-[#3a2826]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STRICT DATA MODEL (1 Kategori -> strictly 1 Perangkat Daerah)
+    // =========================================================================
+    const PDS = [
+      { id: 'dishub', name: 'Dinas Perhubungan', short: 'Dishub', color: '#8b1e24', categories: ['Jalan & Marka', 'Lampu PJU', 'Parkir & Lalu Lintas'] },
+      { id: 'diskominfo', name: 'Diskominfo', short: 'Diskominfo', color: '#2563eb', categories: ['Jaringan Internet/Sinyal', 'Layanan SPBE & Aplikasi'] },
+      { id: 'dinkes', name: 'Dinas Kesehatan', short: 'Dinkes', color: '#10b981', categories: ['Fasilitas Puskesmas', 'Obat & Vaksin', 'Sanitasi & Lingkungan'] },
+      { id: 'disdik', name: 'Dinas Pendidikan', short: 'Disdik', color: '#f59e0b', categories: ['Sarana Sekolah', 'Bantuan Pendidikan'] },
+      { id: 'dinsos', name: 'Dinsos P3A', short: 'Dinsos P3A', color: '#7c3aed', categories: ['Bantuan Sosial', 'Perlindungan Anak & Perempuan'] },
+      { id: 'inspektorat', name: 'Inspektorat', short: 'Inspektorat', color: '#0d9488', categories: ['Pungli & Gratifikasi', 'Pengaduan Layanan Publik'] },
+      { id: 'bkpsdm', name: 'BKPSDM', short: 'BKPSDM', color: '#db2777', categories: ['Disiplin ASN', 'Layanan Kepegawaian'] }
+    ];
+
+    const ALL_CATEGORIES = [];
+    PDS.forEach(pd => {
+      pd.categories.forEach(cat => ALL_CATEGORIES.push({ name: cat, pdId: pd.id, pdShort: pd.short, pdName: pd.name }));
+    });
+
+    const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    // Seeded pseudo-random for deterministic realistic data
+    let seed = 20261221;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    }
+    function randInt(min, max) {
+      return Math.floor(rand() * (max - min + 1)) + min;
+    }
+
+    // Active (Belum Ditangani) reports dataset
+    const ACTIVE_REPORTS = [];
+    const SAMPLE_TITLES = {
+      'Jalan & Marka': ['Marka jalan pudar di perempatan Aloon-aloon', 'Lubang jalan cukup dalam di Jl. Jenderal Sudirman', 'Rambu lalu lintas miring di simpang Tonatan'],
+      'Lampu PJU': ['Lampu PJU mati 3 tiang di Jl. Soekarno Hatta', 'PJU berkedip di kawasan Siman', 'Lampu taman kota padam sejak kemarin'],
+      'Parkir & Lalu Lintas': ['Parkir liar di bahu Jl. Gajah Mada', 'Kemacetan pagi di depan pasar legi', 'Jukir tidak memberi karcis resmi'],
+      'Jaringan Internet/Sinyal': ['WiFi publik di Aloon-aloon tidak bisa terhubung', 'Blank spot sinyal di Balai Desa Ngebel', 'Akses portal desa lambat'],
+      'Layanan SPBE & Aplikasi': ['Kendala login pada aplikasi layanan warga', 'Upload foto laporan sering gagal', 'Notifikasi status tidak masuk'],
+      'Fasilitas Puskesmas': ['Antrean pendaftaran pagi di Puskesmas cukup panjang', 'Kursi tunggu ruang poli rusak', 'Toilet pasien kurang bersih'],
+      'Obat & Vaksin': ['Stok vitamin balita kosong di posyandu', 'Jadwal vaksinasi lanjutan kurang jelas', 'Informasi ketersediaan obat lambat'],
+      'Sanitasi & Lingkungan': ['Saluran air tersumbat di dekat pasar', 'Tumpukan sampah belum diangkut 2 hari', 'Bau menyengat dari selokan'],
+      'Sarana Sekolah': ['Atap ruang kelas bocor saat hujan', 'Meja belajar rusak di beberapa kelas', 'Lampu kelas kurang terang'],
+      'Bantuan Pendidikan': ['Status pencairan beasiswa belum berubah', 'Kendala verifikasi data PIP', 'Informasi syarat bantuan kurang lengkap'],
+      'Bantuan Sosial': ['Data penerima bansos belum terupdate', 'Kartu bantuan mengalami kerusakan', 'Pertanyaan jadwal penyaluran sembako'],
+      'Perlindungan Anak & Perempuan': ['Laporan pendampingan kasus keluarga', 'Permintaan sosialisasi ramah anak', 'Aduan gangguan ketertiban lingkungan'],
+      'Pungli & Gratifikasi': ['Dugaan pungutan tidak resmi layanan parkir', 'Laporan permintaan biaya tambahan', 'Aduan transparansi tarif retribusi'],
+      'Pengaduan Layanan Publik': ['Petugas loket kurang ramah saat pelayanan', 'Jam buka pelayanan tidak sesuai jadwal', 'Prosedur surat menyurat berbelit'],
+      'Disiplin ASN': ['Pegawai terlambat membuka loket layanan', 'Kurangnya kehadiran saat jam kerja', 'Laporan sikap kurang profesional'],
+      'Layanan Kepegawaian': ['Proses kenaikan pangkat belum terupdate', 'Kendala akses sistem absensi pegawai', 'Verifikasi berkas administrasi lambat']
+    };
+
+    let repCounter = 1001;
+    ALL_CATEGORIES.forEach(cat => {
+      const activeCount = randInt(2, 6);
+      const lateCount = randInt(0, 4);
+      for (let i = 0; i < activeCount; i++) {
+        const daysLeft = randInt(1, 5);
+        ACTIVE_REPORTS.push({
+          id: 'LB-26-' + (repCounter++),
+          title: SAMPLE_TITLES[cat.name][i % SAMPLE_TITLES[cat.name].length],
+          category: cat.name,
+          pdId: cat.pdId,
+          pdName: cat.pdName,
+          pdShort: cat.pdShort,
+          deadline: (21 + daysLeft) + ' Des 2026',
+          diffText: 'Sisa ' + daysLeft + ' hari',
+          status: 'aktif'
+        });
+      }
+      for (let i = 0; i < lateCount; i++) {
+        const daysLate = randInt(1, 7);
+        ACTIVE_REPORTS.push({
+          id: 'LB-26-' + (repCounter++),
+          title: SAMPLE_TITLES[cat.name][(i + 1) % SAMPLE_TITLES[cat.name].length],
+          category: cat.name,
+          pdId: cat.pdId,
+          pdName: cat.pdName,
+          pdShort: cat.pdShort,
+          deadline: (21 - daysLate) + ' Des 2026',
+          diffText: 'Telat ' + daysLate + ' hari',
+          status: 'telat'
+        });
+      }
+    });
+
+    // Monthly & Yearly aggregated dataset for 2025 and 2026
+    // Structure: DATA[year][monthIdx] = { cats: { catName: { tepat, lewat, proses, avgDays } } }
+    const HISTORICAL = { 2025: [], 2026: [] };
+    [2025, 2026].forEach(year => {
+      const boost = year === 2026 ? 1.12 : 1.0;
+      for (let m = 0; m < 12; m++) {
+        const monthObj = { cats: {} };
+        const isCurrentMonth = (year === 2026 && m === 11);
+        ALL_CATEGORIES.forEach(cat => {
+          const baseVolume = Math.round(randInt(10, 28) * boost);
+          // Slightly improve SLA in 2026
+          const slaRate = year === 2026 ? (0.78 + rand() * 0.17) : (0.72 + rand() * 0.18);
+          const proses = isCurrentMonth ? randInt(1, 5) : (m === 10 && year === 2026 ? randInt(0, 2) : 0);
+          const selesai = Math.max(1, baseVolume - proses);
+          const tepat = Math.round(selesai * slaRate);
+          const lewat = selesai - tepat;
+          monthObj.cats[cat.name] = {
+            masuk: tepat + lewat + proses,
+            selesai,
+            tepat,
+            lewat,
+            proses,
+            avgDays: Number((1.6 + rand() * 2.8).toFixed(1))
+          };
+        });
+        HISTORICAL[year].push(monthObj);
+      }
+    });
+
+    // =========================================================================
+    // 2. GLOBAL STATE & THEME HELPERS
+    // =========================================================================
+    let currentPage = 'aktif';
+    const charts = {};
+
+    const stateA = { filter: 'all', dim: 'pd', mode: 'compare', orientation: 'vertical' };
+    const stateB = { monthIdx: 11, distDim: 'pd', distType: 'donut', slaFilter: 'all', slaMode: 'compare' };
+    const stateC = { year: 2026, distDim: 'pd', distType: 'donut', slaFilter: 'all', slaMode: 'compare', sortCol: 'pct', sortDir: 'desc' };
+
+    function isDark() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function getChartTheme() {
+      const dark = isDark();
+      return {
+        text: dark ? '#f3e8e6' : '#2b1f1e',
+        muted: dark ? '#b09896' : '#7a6360',
+        grid: dark ? 'rgba(243, 232, 230, 0.08)' : 'rgba(43, 31, 30, 0.08)',
+        border: dark ? '#211716' : '#ffffff',
+        tooltipBg: dark ? '#150f0e' : '#2b1f1e'
+      };
+    }
+
+    function destroyChart(key) {
+      if (charts[key]) {
+        charts[key].destroy();
+        delete charts[key];
+      }
+    }
+
+    function setActiveToggle(ids, activeId) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === activeId) {
+          el.className = 'rounded-md px-3 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent';
+        } else {
+          el.className = 'rounded-md px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white';
+        }
+      });
+    }
+
+    function setActiveIconToggle(ids, activeId) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === activeId) {
+          el.className = 'rounded-md px-2.5 py-1 text-xs font-semibold transition-colors bg-white text-brand-dark shadow-sm dark:bg-[#211716] dark:text-brand-accent';
+        } else {
+          el.className = 'rounded-md px-2.5 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:text-[#2b1f1e] dark:text-[#b09896] dark:hover:text-white';
+        }
+      });
+    }
+
+    function setActivePill(ids, activeId, colorClass) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === activeId) {
+          el.className = 'rounded-full px-3 py-1 text-xs font-semibold text-white transition-colors ' + (colorClass || 'bg-brand-dark');
+        } else {
+          el.className = 'rounded-full border border-[#f0e1de] px-3 py-1 text-xs font-medium text-[#7a6360] transition-colors hover:border-brand-active dark:border-[#3a2826] dark:text-[#b09896]';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & SHELL INTERACTIONS
+    // =========================================================================
+    const PAGE_META = {
+      aktif: { title: 'Laporan Aktif', sub: 'Monitoring laporan masuk yang belum ditangani & status SLA' },
+      bulanan: { title: 'Laporan Bulanan', sub: 'Rangkuman distribusi dan kepatuhan SLA per bulan' },
+      tahunan: { title: 'Laporan Tahunan', sub: 'Tren kinerja tahunan & peringkat Perangkat Daerah' }
+    };
+
+    function switchPage(page) {
+      currentPage = page;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + page).classList.remove('hidden');
+
+      document.getElementById('page-title').textContent = PAGE_META[page].title;
+      document.getElementById('page-subtitle').textContent = PAGE_META[page].sub;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.page === page) {
+          btn.classList.add('bg-brand-active', 'font-semibold', 'text-white', 'shadow-[inset_3px_0_0_var(--color-brand-accent)]');
+          btn.classList.remove('text-red-100', 'hover:bg-brand-light');
+        } else {
+          btn.classList.remove('bg-brand-active', 'font-semibold', 'text-white', 'shadow-[inset_3px_0_0_var(--color-brand-accent)]');
+          btn.classList.add('text-red-100', 'hover:bg-brand-light');
+        }
+      });
+
+      // Close mobile drawer
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+
+      if (page === 'aktif') renderAktif();
+      if (page === 'bulanan') renderBulanan();
+      if (page === 'tahunan') renderTahunan();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    });
+
+    // =========================================================================
+    // 4. HALAMAN A: LAPORAN AKTIF
+    // =========================================================================
+    function setAktifFilter(f) {
+      stateA.filter = f;
+      renderAktif();
+    }
+    function setAktifDim(d) {
+      stateA.dim = d;
+      setActiveToggle(['a-dim-pd', 'a-dim-kat'], d === 'pd' ? 'a-dim-pd' : 'a-dim-kat');
+      renderAktifBar();
+    }
+    function setAktifMode(m) {
+      stateA.mode = m;
+      setActiveToggle(['a-mode-compare', 'a-mode-filtered'], m === 'compare' ? 'a-mode-compare' : 'a-mode-filtered');
+      renderAktifBar();
+    }
+    function setAktifOrientation(o) {
+      stateA.orientation = o;
+      setActiveIconToggle(['a-ori-v', 'a-ori-h'], o === 'vertical' ? 'a-ori-v' : 'a-ori-h');
+      renderAktifBar();
+    }
+
+    function renderAktif() {
+      const total = ACTIVE_REPORTS.length;
+      const aktif = ACTIVE_REPORTS.filter(r => r.status === 'aktif').length;
+      const telat = ACTIVE_REPORTS.filter(r => r.status === 'telat').length;
+      const pctTelat = total ? Math.round((telat / total) * 100) : 0;
+
+      document.getElementById('a-kpi-total').textContent = total;
+      document.getElementById('a-kpi-aktif').textContent = aktif;
+      document.getElementById('a-kpi-telat').textContent = telat;
+      document.getElementById('a-kpi-pct').textContent = pctTelat + '%';
+      document.getElementById('a-legend-aktif').textContent = aktif;
+      document.getElementById('a-legend-telat').textContent = telat;
+
+      const badge = document.getElementById('a-filter-badge');
+      const resetBtn = document.getElementById('a-reset-btn');
+      if (stateA.filter === 'all') {
+        badge.textContent = 'Semua Status';
+        badge.className = 'inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-semibold text-gray-700 dark:bg-white/10 dark:text-gray-200';
+        resetBtn.classList.add('hidden');
+        setActivePill(['a-pill-all', 'a-pill-aktif', 'a-pill-telat'], 'a-pill-all', 'bg-brand-dark');
+      } else if (stateA.filter === 'aktif') {
+        badge.textContent = 'Hanya SLA Aktif';
+        badge.className = 'inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300';
+        resetBtn.classList.remove('hidden');
+        setActivePill(['a-pill-all', 'a-pill-aktif', 'a-pill-telat'], 'a-pill-aktif', 'bg-blue-600');
+      } else {
+        badge.textContent = 'Hanya SLA Terlambat';
+        badge.className = 'inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-950/70 dark:text-red-300';
+        resetBtn.classList.remove('hidden');
+        setActivePill(['a-pill-all', 'a-pill-aktif', 'a-pill-telat'], 'a-pill-telat', 'bg-red-600');
+      }
+
+      renderAktifDonut(aktif, telat);
+      renderAktifBar();
+      renderAktifTable();
+    }
+
+    function renderAktifDonut(aktif, telat) {
+      destroyChart('aDonut');
+      const t = getChartTheme();
+      const ctx = document.getElementById('chart-a-donut').getContext('2d');
+      charts.aDonut = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['SLA Masih Aktif', 'SLA Sudah Terlambat'],
+          datasets: [{
+            data: [aktif, telat],
+            backgroundColor: ['#2563eb', '#dc2626'],
+            hoverBackgroundColor: ['#1d4ed8', '#b91c1c'],
+            borderColor: t.border,
+            borderWidth: 3,
+            offset: [stateA.filter === 'aktif' ? 10 : 0, stateA.filter === 'telat' ? 10 : 0]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          onClick: (evt, elems) => {
+            if (!elems.length) return;
+            const idx = elems[0].index;
+            const target = idx === 0 ? 'aktif' : 'telat';
+            setAktifFilter(stateA.filter === target ? 'all' : target);
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: t.tooltipBg,
+              callbacks: {
+                label: (c) => {
+                  const sum = c.dataset.data.reduce((a, b) => a + b, 0);
+                  const pct = ((c.raw / sum) * 100).toFixed(1);
+                  return ` ${c.label}: ${c.raw} laporan (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAktifBar() {
+      destroyChart('aBar');
+      const t = getChartTheme();
+      const groups = stateA.dim === 'pd'
+        ? PDS.map(p => ({ key: p.id, label: p.short }))
+        : ALL_CATEGORIES.map(c => ({ key: c.name, label: c.name }));
+
+      const aktifData = groups.map(g => ACTIVE_REPORTS.filter(r => (stateA.dim === 'pd' ? r.pdId : r.category) === g.key && r.status === 'aktif').length);
+      const telatData = groups.map(g => ACTIVE_REPORTS.filter(r => (stateA.dim === 'pd' ? r.pdId : r.category) === g.key && r.status === 'telat').length);
+
+      let datasets = [];
+      if (stateA.mode === 'compare' || stateA.filter === 'all') {
+        datasets = [
+          { label: 'SLA Masih Aktif', data: aktifData, backgroundColor: '#2563eb', borderRadius: 5 },
+          { label: 'SLA Terlambat', data: telatData, backgroundColor: '#dc2626', borderRadius: 5 }
+        ];
+        document.getElementById('a-bar-desc').textContent = 'Perbandingan jumlah laporan SLA masih aktif vs terlambat (bersandingan)';
+      } else if (stateA.filter === 'aktif') {
+        datasets = [{ label: 'SLA Masih Aktif', data: aktifData, backgroundColor: '#2563eb', borderRadius: 5 }];
+        document.getElementById('a-bar-desc').textContent = 'Menampilkan hanya laporan dengan SLA masih aktif';
+      } else {
+        datasets = [{ label: 'SLA Terlambat', data: telatData, backgroundColor: '#dc2626', borderRadius: 5 }];
+        document.getElementById('a-bar-desc').textContent = 'Menampilkan hanya laporan yang sudah melewati batas SLA';
+      }
+
+      const isHoriz = stateA.orientation === 'horizontal';
+      const ctx = document.getElementById('chart-a-bar').getContext('2d');
+      charts.aBar = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: groups.map(g => g.label), datasets },
+        options: {
+          indexAxis: isHoriz ? 'y' : 'x',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: isHoriz,
+              grid: { color: isHoriz ? t.grid : 'transparent' },
+              ticks: { color: t.muted, font: { size: 11 } }
+            },
+            y: {
+              stacked: isHoriz,
+              beginAtZero: true,
+              grid: { color: isHoriz ? 'transparent' : t.grid },
+              ticks: { color: t.muted, font: { size: 11 }, precision: 0 }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: t.text, boxWidth: 12, font: { size: 12 } } },
+            tooltip: { backgroundColor: t.tooltipBg }
+          }
+        }
+      });
+    }
+
+    function renderAktifTable() {
+      const rows = ACTIVE_REPORTS.filter(r => stateA.filter === 'all' || r.status === stateA.filter)
+        .sort((a, b) => (a.status === b.status ? 0 : a.status === 'telat' ? -1 : 1));
+      document.getElementById('a-table-count').textContent = rows.length + ' laporan';
+      const tbody = document.getElementById('a-table-body');
+      tbody.innerHTML = rows.slice(0, 15).map(r => {
+        const badge = r.status === 'telat'
+          ? '<span class="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950/70 dark:text-red-300"><i class="bi bi-exclamation-circle"></i> Terlambat</span>'
+          : '<span class="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"><i class="bi bi-clock"></i> SLA Aktif</span>';
+        return `
+          <tr class="transition-colors hover:bg-[#fbf6f5] dark:hover:bg-white/5">
+            <td class="whitespace-nowrap px-5 py-3 font-mono text-xs font-semibold">${r.id}</td>
+            <td class="px-5 py-3 font-medium">${r.title}</td>
+            <td class="whitespace-nowrap px-5 py-3 text-xs text-[#7a6360] dark:text-[#b09896]">${r.category}</td>
+            <td class="whitespace-nowrap px-5 py-3 text-xs">${r.pdShort}</td>
+            <td class="whitespace-nowrap px-5 py-3 text-xs">${r.deadline}</td>
+            <td class="whitespace-nowrap px-5 py-3 text-xs font-semibold ${r.status === 'telat' ? 'text-red-600 dark:text-red-400' : 'text-blue-600 dark:text-blue-400'}">${r.diffText}</td>
+            <td class="whitespace-nowrap px-5 py-3">${badge}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. HALAMAN B: LAPORAN BULANAN
+    // =========================================================================
+    function initMonthSelect() {
+      const sel = document.getElementById('b-month-select');
+      sel.innerHTML = MONTHS.map((m, i) => `<option value="${i}" ${i === 11 ? 'selected' : ''}>${m} 2026</option>`).join('');
+      sel.addEventListener('change', () => {
+        stateB.monthIdx = parseInt(sel.value, 10);
+        renderBulanan();
+      });
+    }
+
+    function setBulananDistDim(d) {
+      stateB.distDim = d;
+      setActiveToggle(['b-dist-pd', 'b-dist-kat'], d === 'pd' ? 'b-dist-pd' : 'b-dist-kat');
+      renderBulananDist();
+    }
+    function setBulananDistType(t) {
+      stateB.distType = t;
+      setActiveIconToggle(['b-type-donut', 'b-type-bar'], t === 'donut' ? 'b-type-donut' : 'b-type-bar');
+      renderBulananDist();
+    }
+    function setBulananSlaFilter(f) {
+      stateB.slaFilter = f;
+      renderBulananSla();
+    }
+    function setBulananSlaMode(m) {
+      stateB.slaMode = m;
+      setActiveToggle(['b-sla-mode-compare', 'b-sla-mode-filtered'], m === 'compare' ? 'b-sla-mode-compare' : 'b-sla-mode-filtered');
+      renderBulananSlaBar();
+    }
+
+    function getMonthSummary(year, mIdx) {
+      const obj = HISTORICAL[year][mIdx];
+      let masuk = 0, selesai = 0, tepat = 0, lewat = 0, proses = 0, sumDays = 0;
+      const byPd = {};
+      PDS.forEach(p => byPd[p.id] = { label: p.short, full: p.name, masuk: 0, selesai: 0, tepat: 0, lewat: 0, proses: 0, color: p.color });
+
+      ALL_CATEGORIES.forEach(cat => {
+        const d = obj.cats[cat.name];
+        masuk += d.masuk; selesai += d.selesai; tepat += d.tepat; lewat += d.lewat; proses += d.proses;
+        sumDays += d.avgDays * d.selesai;
+        const p = byPd[cat.pdId];
+        p.masuk += d.masuk; p.selesai += d.selesai; p.tepat += d.tepat; p.lewat += d.lewat; p.proses += d.proses;
+      });
+      return {
+        masuk, selesai, tepat, lewat, proses,
+        slaPct: selesai ? Math.round((tepat / selesai) * 100) : 0,
+        avgDays: selesai ? (sumDays / selesai).toFixed(1) : '0.0',
+        byPd,
+        byCat: obj.cats
+      };
+    }
+
+    function renderBulanan() {
+      const sum = getMonthSummary(2026, stateB.monthIdx);
+      document.getElementById('b-kpi-masuk').textContent = sum.masuk;
+      document.getElementById('b-kpi-selesai').textContent = sum.selesai;
+      document.getElementById('b-kpi-sla').textContent = sum.slaPct + '%';
+      document.getElementById('b-kpi-avg').innerHTML = sum.avgDays + ' <span class="text-base font-medium">hr</span>';
+
+      renderBulananDist(sum);
+      renderBulananSla(sum);
+    }
+
+    function renderBulananDist(sumArg) {
+      const sum = sumArg || getMonthSummary(2026, stateB.monthIdx);
+      destroyChart('bDist');
+      const t = getChartTheme();
+      const palette = ['#8b1e24', '#2563eb', '#10b981', '#f59e0b', '#7c3aed', '#0d9488', '#db2777', '#64748b', '#ea580c', '#0284c7'];
+
+      const items = stateB.distDim === 'pd'
+        ? PDS.map(p => ({ label: p.short, val: sum.byPd[p.id].masuk }))
+        : ALL_CATEGORIES.map(c => ({ label: c.name, val: sum.byCat[c.name].masuk }));
+
+      items.sort((a, b) => b.val - a.val);
+      const ctx = document.getElementById('chart-b-dist').getContext('2d');
+
+      if (stateB.distType === 'donut') {
+        charts.bDist = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: items.map(i => i.label),
+            datasets: [{ data: items.map(i => i.val), backgroundColor: items.map((_, i) => palette[i % palette.length]), borderColor: t.border, borderWidth: 2 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '55%',
+            plugins: {
+              legend: { position: 'right', labels: { color: t.text, boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                backgroundColor: t.tooltipBg,
+                callbacks: {
+                  label: c => ` ${c.label}: ${c.raw} (${((c.raw / sum.masuk) * 100).toFixed(1)}%)`
+                }
+              }
+            }
+          }
+        });
+      } else {
+        charts.bDist = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: items.map(i => i.label),
+            datasets: [{ label: 'Jumlah Laporan', data: items.map(i => i.val), backgroundColor: items.map((_, i) => palette[i % palette.length]), borderRadius: 5 }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { color: t.grid }, ticks: { color: t.muted, precision: 0 } },
+              y: { grid: { display: false }, ticks: { color: t.text, font: { size: 11 } } }
+            },
+            plugins: { legend: { display: false }, tooltip: { backgroundColor: t.tooltipBg } }
+          }
+        });
+      }
+    }
+
+    function renderBulananSla(sumArg) {
+      const sum = sumArg || getMonthSummary(2026, stateB.monthIdx);
+      const includeProses = document.getElementById('b-include-proses').checked;
+      destroyChart('bSla');
+      const t = getChartTheme();
+
+      const labels = includeProses ? ['Tepat SLA', 'Melewati SLA', 'Dalam Proses'] : ['Tepat SLA', 'Melewati SLA'];
+      const data = includeProses ? [sum.tepat, sum.lewat, sum.proses] : [sum.tepat, sum.lewat];
+      const colors = includeProses ? ['#10b981', '#dc2626', '#3b82f6'] : ['#10b981', '#dc2626'];
+
+      setActivePill(
+        ['b-sla-pill-all', 'b-sla-pill-tepat', 'b-sla-pill-lewat'],
+        stateB.slaFilter === 'all' ? 'b-sla-pill-all' : (stateB.slaFilter === 'tepat' ? 'b-sla-pill-tepat' : 'b-sla-pill-lewat'),
+        stateB.slaFilter === 'tepat' ? 'bg-emerald-600' : (stateB.slaFilter === 'lewat' ? 'bg-red-600' : 'bg-brand-dark')
+      );
+
+      const ctx = document.getElementById('chart-b-sla').getContext('2d');
+      charts.bSla = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels, datasets: [{ data, backgroundColor: colors, borderColor: t.border, borderWidth: 3 }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          onClick: (evt, elems) => {
+            if (!elems.length) return;
+            const idx = elems[0].index;
+            if (idx === 0) setBulananSlaFilter(stateB.slaFilter === 'tepat' ? 'all' : 'tepat');
+            else if (idx === 1) setBulananSlaFilter(stateB.slaFilter === 'lewat' ? 'all' : 'lewat');
+            else setBulananSlaFilter('all');
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { color: t.text, boxWidth: 12 } },
+            tooltip: {
+              backgroundColor: t.tooltipBg,
+              callbacks: {
+                label: c => {
+                  const total = c.dataset.data.reduce((a, b) => a + b, 0);
+                  return ` ${c.label}: ${c.raw} (${((c.raw / total) * 100).toFixed(1)}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      renderBulananSlaBar(sum);
+    }
+
+    function renderBulananSlaBar(sumArg) {
+      const sum = sumArg || getMonthSummary(2026, stateB.monthIdx);
+      destroyChart('bSlaBar');
+      const t = getChartTheme();
+      const labels = PDS.map(p => p.short);
+      const tepatArr = PDS.map(p => sum.byPd[p.id].tepat);
+      const lewatArr = PDS.map(p => sum.byPd[p.id].lewat);
+      const badge = document.getElementById('b-sla-badge');
+
+      let datasets = [];
+      if (stateB.slaMode === 'compare' || stateB.slaFilter === 'all') {
+        datasets = [
+          { label: 'Tepat SLA', data: tepatArr, backgroundColor: '#10b981', borderRadius: 5 },
+          { label: 'Melewati SLA', data: lewatArr, backgroundColor: '#dc2626', borderRadius: 5 }
+        ];
+        badge.textContent = 'Perbandingan';
+      } else if (stateB.slaFilter === 'tepat') {
+        datasets = [{ label: 'Tepat SLA', data: tepatArr, backgroundColor: '#10b981', borderRadius: 5 }];
+        badge.textContent = 'Hanya Tepat SLA';
+      } else {
+        datasets = [{ label: 'Melewati SLA', data: lewatArr, backgroundColor: '#dc2626', borderRadius: 5 }];
+        badge.textContent = 'Hanya Melewati SLA';
+      }
+
+      const ctx = document.getElementById('chart-b-sla-bar').getContext('2d');
+      charts.bSlaBar = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { color: t.muted, font: { size: 11 } } },
+            y: { beginAtZero: true, grid: { color: t.grid }, ticks: { color: t.muted, precision: 0 } }
+          },
+          plugins: {
+            legend: { labels: { color: t.text, boxWidth: 12 } },
+            tooltip: { backgroundColor: t.tooltipBg }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. HALAMAN C: LAPORAN TAHUNAN
+    // =========================================================================
+    function getYearSummary(year) {
+      let masuk = 0, selesai = 0, tepat = 0, lewat = 0;
+      const byPd = {};
+      PDS.forEach(p => byPd[p.id] = { id: p.id, label: p.short, full: p.name, masuk: 0, selesai: 0, tepat: 0, lewat: 0, pct: 0 });
+      const byCat = {};
+      ALL_CATEGORIES.forEach(c => byCat[c.name] = 0);
+      const monthly = [];
+
+      for (let m = 0; m < 12; m++) {
+        const ms = getMonthSummary(year, m);
+        masuk += ms.masuk; selesai += ms.selesai; tepat += ms.tepat; lewat += ms.lewat;
+        monthly.push({ masuk: ms.masuk, slaPct: ms.slaPct });
+        PDS.forEach(p => {
+          byPd[p.id].masuk += ms.byPd[p.id].masuk;
+          byPd[p.id].selesai += ms.byPd[p.id].selesai;
+          byPd[p.id].tepat += ms.byPd[p.id].tepat;
+          byPd[p.id].lewat += ms.byPd[p.id].lewat;
+        });
+        ALL_CATEGORIES.forEach(c => byCat[c.name] += ms.byCat[c.name].masuk);
+      }
+      PDS.forEach(p => {
+        byPd[p.id].pct = byPd[p.id].selesai ? Math.round((byPd[p.id].tepat / byPd[p.id].selesai) * 100) : 0;
+      });
+      return { masuk, selesai, tepat, lewat, slaPct: selesai ? Math.round((tepat / selesai) * 100) : 0, byPd, byCat, monthly };
+    }
+
+    function setTahunanDistDim(d) {
+      stateC.distDim = d;
+      setActiveToggle(['c-dist-pd', 'c-dist-kat'], d === 'pd' ? 'c-dist-pd' : 'c-dist-kat');
+      renderTahunanDist();
+    }
+    function setTahunanDistType(t) {
+      stateC.distType = t;
+      setActiveIconToggle(['c-type-donut', 'c-type-bar'], t === 'donut' ? 'c-type-donut' : 'c-type-bar');
+      renderTahunanDist();
+    }
+    function setTahunanSlaFilter(f) {
+      stateC.slaFilter = f;
+      renderTahunanSla();
+    }
+    function setTahunanSlaMode(m) {
+      stateC.slaMode = m;
+      setActiveToggle(['c-sla-mode-compare', 'c-sla-mode-filtered'], m === 'compare' ? 'c-sla-mode-compare' : 'c-sla-mode-filtered');
+      renderTahunanSlaBar();
+    }
+
+    function renderTahunan() {
+      const year = parseInt(document.getElementById('c-year-select').value, 10);
+      stateC.year = year;
+      const sum = getYearSummary(year);
+      const prevSum = year === 2026 ? getYearSummary(2025) : null;
+
+      document.getElementById('c-kpi-total').textContent = sum.masuk.toLocaleString('id-ID');
+      if (prevSum) {
+        const diff = (((sum.masuk - prevSum.masuk) / prevSum.masuk) * 100).toFixed(1);
+        document.getElementById('c-kpi-yoy').textContent = (diff >= 0 ? '+' : '') + diff + '% vs 2025';
+      } else {
+        document.getElementById('c-kpi-yoy').textContent = 'Tahun pembanding';
+      }
+      document.getElementById('c-kpi-selesai').textContent = sum.selesai.toLocaleString('id-ID');
+      document.getElementById('c-kpi-sla').textContent = sum.slaPct + '%';
+
+      const ranked = Object.values(sum.byPd).sort((a, b) => b.pct - a.pct);
+      document.getElementById('c-kpi-best').textContent = ranked[0].label;
+      document.getElementById('c-kpi-best-pct').textContent = 'PD Terbaik (' + ranked[0].pct + '% SLA)';
+
+      renderTahunanTrend(sum);
+      renderTahunanDist(sum);
+      renderTahunanSla(sum);
+      renderTahunanRanking(sum);
+    }
+
+    function renderTahunanTrend(sum) {
+      destroyChart('cTrend');
+      const t = getChartTheme();
+      const ctx = document.getElementById('chart-c-trend').getContext('2d');
+      charts.cTrend = new Chart(ctx, {
+        data: {
+          labels: MONTHS_SHORT,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Volume Laporan Masuk',
+              data: sum.monthly.map(m => m.masuk),
+              backgroundColor: 'rgba(139, 30, 36, 0.85)',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '% Kepatuhan SLA',
+              data: sum.monthly.map(m => m.slaPct),
+              borderColor: '#10b981',
+              backgroundColor: '#10b981',
+              tension: 0.35,
+              borderWidth: 3,
+              pointRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, elems) => {
+            if (!elems.length) return;
+            const mIdx = elems[0].index;
+            if (stateC.year === 2026) {
+              stateB.monthIdx = mIdx;
+              document.getElementById('b-month-select').value = mIdx;
+              switchPage('bulanan');
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: t.muted } },
+            y: { beginAtZero: true, position: 'left', grid: { color: t.grid }, ticks: { color: t.muted } },
+            y1: { min: 50, max: 100, position: 'right', grid: { display: false }, ticks: { color: '#10b981', callback: v => v + '%' } }
+          },
+          plugins: {
+            legend: { labels: { color: t.text, boxWidth: 12 } },
+            tooltip: { backgroundColor: t.tooltipBg }
+          }
+        }
+      });
+    }
+
+    function renderTahunanDist(sumArg) {
+      const sum = sumArg || getYearSummary(stateC.year);
+      destroyChart('cDist');
+      const t = getChartTheme();
+      const palette = ['#8b1e24', '#2563eb', '#10b981', '#f59e0b', '#7c3aed', '#0d9488', '#db2777', '#64748b', '#ea580c', '#0284c7'];
+
+      const items = stateC.distDim === 'pd'
+        ? PDS.map(p => ({ label: p.short, val: sum.byPd[p.id].masuk }))
+        : ALL_CATEGORIES.map(c => ({ label: c.name, val: sum.byCat[c.name] }));
+      items.sort((a, b) => b.val - a.val);
+
+      const ctx = document.getElementById('chart-c-dist').getContext('2d');
+      if (stateC.distType === 'donut') {
+        charts.cDist = new Chart(ctx, {
+          type: 'doughnut',
+          data: { labels: items.map(i => i.label), datasets: [{ data: items.map(i => i.val), backgroundColor: items.map((_, i) => palette[i % palette.length]), borderColor: t.border, borderWidth: 2 }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '55%',
+            plugins: { legend: { position: 'right', labels: { color: t.text, boxWidth: 12, font: { size: 11 } } }, tooltip: { backgroundColor: t.tooltipBg } }
+          }
+        });
+      } else {
+        charts.cDist = new Chart(ctx, {
+          type: 'bar',
+          data: { labels: items.map(i => i.label), datasets: [{ label: 'Jumlah Laporan', data: items.map(i => i.val), backgroundColor: items.map((_, i) => palette[i % palette.length]), borderRadius: 5 }] },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { x: { grid: { color: t.grid }, ticks: { color: t.muted } }, y: { grid: { display: false }, ticks: { color: t.text, font: { size: 11 } } } },
+            plugins: { legend: { display: false }, tooltip: { backgroundColor: t.tooltipBg } }
+          }
+        });
+      }
+    }
+
+    function renderTahunanSla(sumArg) {
+      const sum = sumArg || getYearSummary(stateC.year);
+      destroyChart('cSla');
+      const t = getChartTheme();
+      setActivePill(
+        ['c-sla-pill-all', 'c-sla-pill-tepat', 'c-sla-pill-lewat'],
+        stateC.slaFilter === 'all' ? 'c-sla-pill-all' : (stateC.slaFilter === 'tepat' ? 'c-sla-pill-tepat' : 'c-sla-pill-lewat'),
+        stateC.slaFilter === 'tepat' ? 'bg-emerald-600' : (stateC.slaFilter === 'lewat' ? 'bg-red-600' : 'bg-brand-dark')
+      );
+
+      const ctx = document.getElementById('chart-c-sla').getContext('2d');
+      charts.cSla = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels: ['Tepat SLA', 'Melewati SLA'], datasets: [{ data: [sum.tepat, sum.lewat], backgroundColor: ['#10b981', '#dc2626'], borderColor: t.border, borderWidth: 3 }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          onClick: (evt, elems) => {
+            if (!elems.length) return;
+            const target = elems[0].index === 0 ? 'tepat' : 'lewat';
+            setTahunanSlaFilter(stateC.slaFilter === target ? 'all' : target);
+          },
+          plugins: { legend: { position: 'bottom', labels: { color: t.text, boxWidth: 12 } }, tooltip: { backgroundColor: t.tooltipBg } }
+        }
+      });
+      renderTahunanSlaBar(sum);
+    }
+
+    function renderTahunanSlaBar(sumArg) {
+      const sum = sumArg || getYearSummary(stateC.year);
+      destroyChart('cSlaBar');
+      const t = getChartTheme();
+      const labels = PDS.map(p => p.short);
+      const tepatArr = PDS.map(p => sum.byPd[p.id].tepat);
+      const lewatArr = PDS.map(p => sum.byPd[p.id].lewat);
+
+      let datasets = [];
+      if (stateC.slaMode === 'compare' || stateC.slaFilter === 'all') {
+        datasets = [
+          { label: 'Tepat SLA', data: tepatArr, backgroundColor: '#10b981', borderRadius: 5 },
+          { label: 'Melewati SLA', data: lewatArr, backgroundColor: '#dc2626', borderRadius: 5 }
+        ];
+      } else if (stateC.slaFilter === 'tepat') {
+        datasets = [{ label: 'Tepat SLA', data: tepatArr, backgroundColor: '#10b981', borderRadius: 5 }];
+      } else {
+        datasets = [{ label: 'Melewati SLA', data: lewatArr, backgroundColor: '#dc2626', borderRadius: 5 }];
+      }
+
+      const ctx = document.getElementById('chart-c-sla-bar').getContext('2d');
+      charts.cSlaBar = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { grid: { display: false }, ticks: { color: t.muted } }, y: { beginAtZero: true, grid: { color: t.grid }, ticks: { color: t.muted } } },
+          plugins: { legend: { labels: { color: t.text, boxWidth: 12 } }, tooltip: { backgroundColor: t.tooltipBg } }
+        }
+      });
+    }
+
+    function sortRanking(col) {
+      if (stateC.sortCol === col) {
+        stateC.sortDir = stateC.sortDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        stateC.sortCol = col;
+        stateC.sortDir = 'desc';
+      }
+      renderTahunanRanking();
+    }
+
+    function renderTahunanRanking(sumArg) {
+      const sum = sumArg || getYearSummary(stateC.year);
+      const arr = Object.values(sum.byPd).sort((a, b) => {
+        const diff = a[stateC.sortCol] - b[stateC.sortCol];
+        return stateC.sortDir === 'desc' ? -diff : diff;
+      });
+      document.getElementById('c-ranking-body').innerHTML = arr.map((p, idx) => {
+        const barColor = p.pct >= 85 ? 'bg-emerald-500' : (p.pct >= 75 ? 'bg-amber-500' : 'bg-red-500');
+        return `
+          <tr class="transition-colors hover:bg-[#fbf6f5] dark:hover:bg-white/5">
+            <td class="px-5 py-3 font-semibold">#${idx + 1}</td>
+            <td class="px-5 py-3 font-medium">${p.full}</td>
+            <td class="px-5 py-3">${p.masuk.toLocaleString('id-ID')}</td>
+            <td class="px-5 py-3">${p.selesai.toLocaleString('id-ID')}</td>
+            <td class="px-5 py-3 font-semibold text-emerald-600 dark:text-emerald-400">${p.tepat.toLocaleString('id-ID')}</td>
+            <td class="px-5 py-3 font-semibold text-red-600 dark:text-red-400">${p.lewat.toLocaleString('id-ID')}</td>
+            <td class="px-5 py-3">
+              <div class="flex items-center gap-2">
+                <div class="h-2 w-24 overflow-hidden rounded-full bg-gray-200 dark:bg-white/10">
+                  <div class="h-full ${barColor}" style="width:${p.pct}%"></div>
+                </div>
+                <span class="text-xs font-bold">${p.pct}%</span>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. SHELL & INIT
+    // =========================================================================
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const root = document.documentElement;
+    const themeIcon = document.getElementById('theme-icon');
+
+    const toggleMenu = () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    };
+    document.getElementById('toggle').addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    const syncTheme = () => {
+      themeIcon.className = 'bi ' + (root.classList.contains('dark') ? 'bi-sun' : 'bi-moon-stars');
+    };
+    syncTheme();
+    document.getElementById('theme').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) { }
+      syncTheme();
+      if (currentPage === 'aktif') renderAktif();
+      if (currentPage === 'bulanan') renderBulanan();
+      if (currentPage === 'tahunan') renderTahunan();
+    });
+
+    const body = document.body;
+    const collapseIcon = document.getElementById('collapse-icon');
+    const collapseBtn = document.getElementById('collapse');
+    const syncCollapse = () => {
+      const isCollapsed = body.classList.contains('collapsed');
+      collapseIcon.className = 'bi ' + (isCollapsed ? 'bi-chevron-bar-right' : 'bi-chevron-bar-left');
+      collapseBtn.setAttribute('aria-expanded', String(!isCollapsed));
+    };
+    try { if (localStorage.getItem('sidebar') === 'collapsed') body.classList.add('collapsed'); } catch (e) { }
+    syncCollapse();
+    collapseBtn.addEventListener('click', () => {
+      body.classList.toggle('collapsed');
+      try { localStorage.setItem('sidebar', body.classList.contains('collapsed') ? 'collapsed' : 'open'); } catch (e) { }
+      syncCollapse();
+    });
+
+    const userBtn = document.getElementById('user-menu-btn');
+    const userDropdown = document.getElementById('user-dropdown');
+    const userWrapper = document.getElementById('user-menu-wrapper');
+    userBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDropdown.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!userWrapper.contains(e.target)) userDropdown.classList.add('hidden');
+    });
+
+    // Boot
+    initMonthSelect();
+    renderAktif();
+  </script>
+</body>
+
+</html>
